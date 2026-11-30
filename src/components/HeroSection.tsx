@@ -46,7 +46,7 @@ export function HeroSection() {
             }}
           />
           {/* Realistic Glossy Carrara Marble Countertop Surface */}
-          <div className="absolute inset-x-0 bottom-0 h-[126px] border-t border-white/95 shadow-[0_-6px_22px_rgba(15,23,42,0.09)]">
+          <div className="absolute inset-x-0 bottom-0 h-[156px] border-t border-white/95 shadow-[0_-6px_22px_rgba(15,23,42,0.09)]">
             <Image
               src="/images/hero-marble-counter.jpg"
               alt="Polished Carrara marble restaurant countertop"
@@ -100,10 +100,10 @@ export function HeroSection() {
         </svg>
 
         {/* Foreground Content Grid */}
-        <div className="relative z-20 mx-auto max-w-7xl px-4 pb-12 pt-10 sm:px-6 sm:pb-14 sm:pt-12 lg:px-8 lg:pb-16 lg:pt-14">
-          <div className="grid items-center gap-6 md:grid-cols-12">
+        <div className="relative z-20 mx-auto max-w-7xl px-4 pt-10 sm:px-6 sm:pt-12 lg:px-8 lg:pt-14">
+          <div className="grid items-end gap-6 md:grid-cols-12">
             {/* Left Column: Crisp SEO Copy, Pill CTA & 4 Feature Pillars */}
-            <div className="md:col-span-6 lg:col-span-5">
+            <div className="pb-12 sm:pb-14 md:col-span-6 lg:col-span-5 lg:pb-16">
               <div className="inline-flex items-center gap-2 rounded-full bg-brand-100/90 px-3.5 py-1 text-xs font-bold text-brand-800">
                 <Utensils className="h-3.5 w-3.5 text-brand-600" />
                 <span>Smart Restaurant &bull; Better Service &bull; Higher Growth</span>
@@ -152,9 +152,9 @@ export function HeroSection() {
               </div>
             </div>
 
-            {/* Right Column: Seamless Razor-Sharp HD POS, KDS & EDC Cutouts Resting on Sunlit Marble Counter */}
+            {/* Right Column: Seamless Razor-Sharp HD POS, KDS & EDC Cutouts Seated Directly ON Marble Counter */}
             <div className="md:col-span-6 lg:col-span-7">
-              <div className="relative mx-auto h-[290px] w-full max-w-[660px] sm:h-[340px] lg:h-[385px]">
+              <div className="relative mx-auto h-[320px] w-full max-w-[660px] sm:h-[370px] lg:h-[420px]">
                 {/* Top-Right Verified Badge */}
                 <div className="absolute right-2 top-0 z-30 inline-flex items-center gap-1.5 rounded-full border border-white/90 bg-white/95 px-3.5 py-1.5 text-xs font-bold text-slate-800 shadow-md backdrop-blur">
                   <span className="flex h-4.5 w-4.5 items-center justify-center rounded-full bg-brand-500 text-white">
@@ -165,62 +165,62 @@ export function HeroSection() {
                   </span>
                 </div>
 
-                {/* Grounded Contact Shadows on Marble Counter */}
-                <div className="pointer-events-none absolute bottom-[36px] right-[18%] z-10 h-4 w-[36%] rounded-full bg-slate-900/25 blur-md" />
-                <div className="pointer-events-none absolute bottom-[22px] left-[8%] z-10 h-5 w-[50%] rounded-full bg-slate-900/30 blur-md" />
-                <div className="pointer-events-none absolute bottom-[12px] right-[5%] z-20 h-4 w-[26%] rounded-full bg-slate-900/35 blur-md" />
+                {/* Grounded Contact Shadows Directly Under Bases on Marble Counter */}
+                <div className="pointer-events-none absolute bottom-[72px] right-[18%] z-10 h-4 w-[32%] rounded-full bg-slate-950/30 blur-md" />
+                <div className="pointer-events-none absolute bottom-[48px] left-[7%] z-10 h-5 w-[48%] rounded-full bg-slate-950/35 blur-md" />
+                <div className="pointer-events-none absolute bottom-[30px] right-[5%] z-20 h-4 w-[24%] rounded-full bg-slate-950/40 blur-md" />
 
-                {/* Subtle Glossy Marble Reflection under POS & Handheld */}
+                {/* Subtle Glossy Marble Reflection Directly Below POS Base */}
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute -bottom-[68px] left-[2%] z-10 h-[36%] w-[64%] -scale-y-100 opacity-[0.18] blur-[1px]"
+                  className="pointer-events-none absolute -bottom-[72px] left-[2%] z-10 h-[34%] w-[62%] -scale-y-100 opacity-[0.2] blur-[1px]"
                   style={{
                     WebkitMaskImage:
-                      "linear-gradient(to top, rgba(0,0,0,0.85) 0%, transparent 72%)",
+                      "linear-gradient(to top, rgba(0,0,0,0.85) 0%, transparent 65%)",
                     maskImage:
-                      "linear-gradient(to top, rgba(0,0,0,0.85) 0%, transparent 72%)",
+                      "linear-gradient(to top, rgba(0,0,0,0.85) 0%, transparent 65%)",
                   }}
                 >
                   <Image
                     src="/images/hero/pos-cutout.png"
                     alt=""
                     fill
-                    sizes="(max-width: 768px) 64vw, 430px"
+                    sizes="(max-width: 768px) 62vw, 420px"
                     className="object-contain object-bottom"
                   />
                 </div>
 
-                {/* Back-Right: 5-Station KDS Monitor Cutout */}
-                <div className="absolute bottom-[40px] right-[12%] z-10 h-[66%] w-[52%] drop-shadow-[0_14px_16px_rgba(15,23,42,0.22)]">
+                {/* Back-Right: 5-Station KDS Monitor Seated on Marble Counter */}
+                <div className="absolute bottom-[74px] right-[11%] z-10 h-[62%] w-[50%] drop-shadow-[0_10px_14px_rgba(15,23,42,0.22)]">
                   <Image
                     src="/images/hero/kds-cutout.png"
                     alt="RestoraPOS ERP 5-Station Kitchen Display System"
                     fill
                     priority
-                    sizes="(max-width: 768px) 52vw, 350px"
+                    sizes="(max-width: 768px) 50vw, 340px"
                     className="object-contain object-bottom"
                   />
                 </div>
 
-                {/* Front-Center-Left: Countertop POS Terminal + Green Handheld Cutout */}
-                <div className="absolute bottom-[24px] left-[2%] z-20 h-[78%] w-[64%] drop-shadow-[0_16px_20px_rgba(15,23,42,0.26)]">
+                {/* Front-Center-Left: Countertop POS Terminal + Green Handheld Seated on Marble Counter */}
+                <div className="absolute bottom-[50px] left-[2%] z-20 h-[72%] w-[62%] drop-shadow-[0_12px_16px_rgba(15,23,42,0.24)]">
                   <Image
                     src="/images/hero/pos-cutout.png"
                     alt="RestoraPOS ERP Countertop POS Terminal and Handheld Waiter Device"
                     fill
                     priority
-                    sizes="(max-width: 768px) 64vw, 430px"
+                    sizes="(max-width: 768px) 62vw, 420px"
                     className="object-contain object-bottom"
                   />
                 </div>
 
-                {/* Front-Right: Smart Card / QR EDC Payment Terminal Cutout */}
-                <div className="absolute bottom-[14px] right-[1%] z-30 h-[44%] w-[34%] drop-shadow-[0_14px_16px_rgba(15,23,42,0.3)]">
+                {/* Front-Right: Smart Card / QR EDC Payment Terminal Seated on Front of Marble Counter */}
+                <div className="absolute bottom-[32px] right-[2%] z-30 h-[42%] w-[32%] drop-shadow-[0_12px_14px_rgba(15,23,42,0.3)]">
                   <Image
                     src="/images/hero/edc-cutout.png"
                     alt="RestoraPOS ERP Smart Card and QR Payment Terminal"
                     fill
-                    sizes="(max-width: 768px) 34vw, 230px"
+                    sizes="(max-width: 768px) 32vw, 220px"
                     className="object-contain object-bottom"
                   />
                 </div>
