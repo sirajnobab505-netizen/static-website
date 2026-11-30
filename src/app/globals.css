@@ -1,0 +1,41 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-white text-slate-900 font-sans selection:bg-brand-100 selection:text-brand-900;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display tracking-tight;
+  }
+}
+
+.bg-mint-wash {
+  background: radial-gradient(
+      900px circle at 15% 10%,
+      rgba(0, 166, 81, 0.09),
+      transparent 60%
+    ),
+    radial-gradient(
+      700px circle at 85% 20%,
+      rgba(16, 185, 129, 0.08),
+      transparent 55%
+    ),
+    linear-gradient(180deg, #f0fdf4 0%, #ffffff 100%);
+}
+
+.bg-subtle-grid {
+  background-image: radial-gradient(rgba(15, 23, 42, 0.06) 1px, transparent 1px);
+  background-size: 24px 24px;
+}

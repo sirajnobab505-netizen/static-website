@@ -1,0 +1,40 @@
+export const siteConfig = {
+  name: "RestoraPOS ERP",
+  shortName: "RestoraPOS",
+  tagline: "Ultimate Restaurant Automation & Cloud ERP",
+  description:
+    "All-in-one Restaurant POS ERP with offline-first Flutter & Web billing, station-routed KDS, NBR Mushak-6.3 VAT receipts, bKash/Nagad/SSLCommerz verification, Foodpanda & Pathao commission tracking, BCG menu analytics, and bilingual English/Bangla support.",
+  url: "https://restorapos.com",
+  email: "sales@restorapos.com",
+  supportEmail: "support@restorapos.com",
+  phoneBD: "+880 1700-000000",
+  phoneGlobal: "+971 50 000 0000",
+  whatsappNumber: "8801700000000",
+  offices: [
+    {
+      country: "Bangladesh HQ",
+      address: "Banani / Gulshan-2, Dhaka-1213, Bangladesh",
+      hours: "Sat–Thu, 9:00 AM – 10:00 PM BST",
+    },
+    {
+      country: "Global & MENA Desk",
+      address: "Business Bay, Dubai, United Arab Emirates",
+      hours: "24/7 Cloud Support & Onboarding",
+    },
+  ],
+  repoUrl: "https://github.com/mdshirajulislam/Resturent-Project",
+  keywords: [
+    "Restaurant POS Software Bangladesh",
+    "RestoraPOS ERP",
+    "NBR Mushak-6.3 VAT POS",
+    "Cloud Kitchen Management Software",
+    "Kitchen Display System KDS",
+    "Offline Restaurant POS",
+    "bKash Nagad POS Integration",
+    "Foodpanda Pathao Commission Tracker",
+    "QR Menu Ordering System",
+    "Restaurant Inventory BOM Software",
+    "BCG Menu Engineering Matrix",
+    "Bilingual Bangla English POS",
+  ],
+} as const;
