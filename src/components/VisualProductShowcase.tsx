@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { SectionHeading } from "./SectionHeading";
 import {
   Boxes,
   Calculator,
@@ -503,35 +504,35 @@ const SHOWCASE_ITEMS: ShowcaseItem[] = [
   // Row 1
   {
     title: "Cloud POS Billing",
-    subtitle: "80mm/58mm & NBR Mushak-6.3",
+    subtitle: "Fast billing & VAT receipts",
     href: "/modules/restaurant-pos-billing",
     visual: "img-pos",
     src: "/images/showcase/cloud-pos-billing.jpg",
     alt: "RestoraPOS ERP Cloud POS Billing Terminal and Mobile Handheld POS",
   },
   {
-    title: "KDS System",
-    subtitle: "5-Station Go WebSocket Kitchen",
+    title: "Kitchen Screen (KDS)",
+    subtitle: "Orders reach the kitchen instantly",
     href: "/modules/kitchen-kds-cds",
     visual: "img-kds",
     src: "/images/showcase/kds-system.jpg",
     alt: "RestoraPOS ERP Kitchen Display System KDS Monitor",
   },
   {
-    title: "CDS (Customer Waiting Display)",
-    subtitle: "Live Preparing & Ready Queue",
+    title: "Customer Order Display",
+    subtitle: "Show customers their order status",
     href: "/modules/kitchen-kds-cds",
     visual: "cds",
   },
   {
-    title: "Online/Offline POS",
-    subtitle: "Flutter Drift/SQLite Auto-Sync",
+    title: "Offline-Ready POS",
+    subtitle: "Keeps working without internet",
     href: "/modules/restaurant-pos-billing",
     visual: "offline",
   },
   {
-    title: "Multiple Payment System",
-    subtitle: "bKash, Nagad, SSLCommerz & EDC",
+    title: "Payments",
+    subtitle: "bKash, Nagad, cards & cash",
     href: "/modules/reports-bcg-nbr-finance",
     visual: "img-payment",
     src: "/images/showcase/multiple-payment-system.jpg",
@@ -539,62 +540,62 @@ const SHOWCASE_ITEMS: ShowcaseItem[] = [
   },
   // Row 2
   {
-    title: "Inventory Management",
-    subtitle: "Recipe BOM & Low-Stock Alerts",
+    title: "Inventory",
+    subtitle: "Track stock and recipe costs",
     href: "/modules/inventory-bom-purchasing",
     visual: "inventory",
   },
   {
-    title: "Advanced Accounting System",
-    subtitle: "Daily P&L, Mushak-6.3 & বাকি খাতা",
+    title: "Accounting",
+    subtitle: "Daily profit, expenses & VAT",
     href: "/modules/reports-bcg-nbr-finance",
     visual: "accounting",
   },
   {
-    title: "HR and Payroll System",
-    subtitle: "30-Day Attendance & 5×17 RBAC",
+    title: "Staff & Payroll",
+    subtitle: "Attendance, shifts & staff roles",
     href: "/modules/hrm-crm-rbac-saas",
     visual: "hr",
   },
   {
-    title: "Report Generating",
-    subtitle: "10 Reports, BCG Matrix & Excel",
+    title: "Reports",
+    subtitle: "10 reports with Excel export",
     href: "/modules/reports-bcg-nbr-finance",
     visual: "reports",
   },
   {
-    title: "Online Ordering System",
-    subtitle: "0%-Fee Next.js Menu & Tracker",
+    title: "Online Ordering",
+    subtitle: "Your own online ordering page",
     href: "/modules/online-ordering-qr-menu",
     visual: "online",
   },
   // Row 3
   {
-    title: "QR Digital Menu System",
-    subtitle: "Instant Table Scan-to-Order",
+    title: "QR Menu",
+    subtitle: "Guests scan and order at the table",
     href: "/modules/online-ordering-qr-menu",
     visual: "qr",
   },
   {
-    title: "Food Waste Management",
-    subtitle: "Spoilage Log & Batch Production",
+    title: "Waste Tracking",
+    subtitle: "Log waste, protect your margin",
     href: "/modules/inventory-bom-purchasing",
     visual: "waste",
   },
   {
-    title: "Table Reservation System",
-    subtitle: "Visual Floor Zones & Bookings",
+    title: "Table Reservation",
+    subtitle: "Floor map and table booking",
     href: "/modules/restaurant-pos-billing",
     visual: "reservation",
   },
   {
-    title: "Customer & Waiter App",
-    subtitle: "Flutter PIN Login & Table KOT",
+    title: "Waiter Order App",
+    subtitle: "Take orders right at the table",
     href: "/modules/hrm-crm-rbac-saas",
     visual: "waiter",
   },
   {
-    title: "Website & App Integration",
+    title: "Delivery App Integration",
     subtitle: "Foodpanda, Pathao & WhatsApp",
     href: "/modules/online-ordering-qr-menu",
     visual: "omnichannel",
@@ -648,17 +649,11 @@ export function VisualProductShowcase() {
   return (
     <section className="bg-white py-16 sm:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-2xl text-center">
-          <span className="inline-block rounded-full bg-brand-100 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-brand-700">
-            15 Crucial ERP Features
-          </span>
-          <h2 className="mt-3 text-3xl font-extrabold text-slate-900 sm:text-4xl">
-            Crucial Features of RestoraPOS ERP
-          </h2>
-          <p className="mt-2 text-sm text-slate-600 sm:text-base">
-            Every counter, kitchen, accounting, HR, QR, and delivery screen built into one unified platform — click any card to explore.
-          </p>
-        </div>
+        <SectionHeading
+          eyebrow="15 key features"
+          title="Everything your restaurant needs, in one system"
+          subtitle="Counter, kitchen, stock, staff, accounts and online orders — click any card to learn more."
+        />
 
         <div className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5 lg:gap-5">
           {SHOWCASE_ITEMS.map((item) => (

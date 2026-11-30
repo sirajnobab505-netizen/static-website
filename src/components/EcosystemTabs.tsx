@@ -20,7 +20,7 @@ const TABS = [
     description:
       "Run Web POS or native Flutter apps on Windows, Android, and tablets. Manage visual floor zones, split bills, merge tables, verify bKash/Nagad/Rocket TrxIDs, and protect cash drawers with Manager PIN void audits.",
     bullets: [
-      "Offline-first Drift/SQLite local DB with automatic Supabase Realtime sync",
+      "Keeps billing when the internet drops, then syncs automatically",
       "Visual floor zones with Vacant, Occupied, Reserved, Billing & Cleaning states",
       "4 thermal receipt layouts: 80mm, 58mm, NBR Mushak-6.3 & Modern QR Brand",
       "4-digit staff PIN fast switch + end-of-shift cash drawer Z-Reports",
@@ -40,7 +40,7 @@ const TABS = [
     icon: ChefHat,
     headline: "Sync Waiters, Chefs & Inventory to the Gram",
     description:
-      "Route orders instantaneously over Go WebSockets to 5 kitchen stations, show live totals on Customer Display Screens (CDS), and deduct raw ingredients automatically using Recipe Bill of Materials (BOM).",
+      "Each order goes straight to the right kitchen station, customers can see their order status on a display, and ingredients are deducted from stock automatically using your recipes.",
     bullets: [
       "Dedicated queues for Main Kitchen, Grill, Bar, Dessert & Fry with audio alerts",
       "Bilingual Bangla & English kitchen notes for zero preparation mistakes",
@@ -50,7 +50,7 @@ const TABS = [
     href: "/modules/kitchen-kds-cds",
     statTitle: "Live Kitchen & Stock Telemetry",
     stats: [
-      { k: "WebSocket Broadcast", v: "< 80ms" },
+      { k: "Order to Kitchen", v: "Instant" },
       { k: "Routed Stations", v: "5 Active" },
       { k: "Auto BOM Deduction", v: "Enabled" },
       { k: "Low-Stock Alerts", v: "2 Items Flagged" },

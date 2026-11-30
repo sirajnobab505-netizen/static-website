@@ -52,7 +52,7 @@ export default function FeaturesPage() {
                     <span className="rounded bg-brand-100 px-2 py-0.5">
                       0{index + 1}
                     </span>
-                    <span>{mod.packageName}</span>
+                    <span>{mod.category}</span>
                   </div>
                   <h2 className="mt-3 text-2xl font-extrabold text-slate-900">
                     {mod.title}

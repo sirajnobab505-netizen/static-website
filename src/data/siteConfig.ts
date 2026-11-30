@@ -3,7 +3,7 @@ export const siteConfig = {
   shortName: "RestoraPOS",
   tagline: "Ultimate Restaurant Automation & Cloud ERP",
   description:
-    "All-in-one Restaurant POS ERP with offline-first Flutter & Web billing, station-routed KDS, NBR Mushak-6.3 VAT receipts, bKash/Nagad/SSLCommerz verification, Foodpanda & Pathao commission tracking, BCG menu analytics, and bilingual English/Bangla support.",
+    "Restaurant POS and management software for Bangladesh: billing that works offline, kitchen screens, inventory, Mushak-6.3 VAT receipts, bKash/Nagad payments. Free 14-day trial.",
   url: "https://restorapos.com",
   email: "sales@restorapos.com",
   supportEmail: "support@restorapos.com",

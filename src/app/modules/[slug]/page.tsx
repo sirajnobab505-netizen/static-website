@@ -48,7 +48,7 @@ export default async function ModuleDetailPage({
           <div className="mt-5 grid items-center gap-10 lg:grid-cols-12">
             <div className="lg:col-span-7">
               <span className="inline-block rounded-full bg-brand-100 px-3 py-1 text-xs font-bold text-brand-700">
-                {mod.packageName} &bull; {mod.category}
+                {mod.category} module
               </span>
               <h1 className="mt-4 text-3xl font-extrabold text-slate-900 sm:text-5xl">
                 {mod.title}

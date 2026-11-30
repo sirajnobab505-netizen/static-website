@@ -51,11 +51,11 @@ export const CORE_MODULES: CoreModule[] = [
     slug: "restaurant-pos-billing",
     packageName: "@restorapos/module-pos-core",
     category: "Dynamism",
-    title: "Restaurant POS & Floor Operations",
-    shortTitle: "POS Billing & Floor",
-    tagline: "Sub-second offline-first billing with visual floor plans & anti-fraud audit",
+    title: "Billing & Table Management",
+    shortTitle: "Billing & Tables",
+    tagline: "Fast billing that keeps working offline, with a live table map",
     description:
-      "Handle Dine-in, Takeaway, and Delivery orders from Web, Windows Desktop, Android Tablet, or Mobile. Built with Drift/SQLite offline persistence and real-time Go WebSocket sync so billing never stops even if the internet drops.",
+      "Handle Dine-in, Takeaway, and Delivery orders from Web, Windows Desktop, Android Tablet, or Mobile. It keeps working offline and syncs in real time, so billing never stops even if the internet drops.",
     iconName: "MonitorSmartphone",
     highlights: [
       "Visual drag-and-drop floor zones with 5 live table statuses (Vacant, Occupied, Reserved, Billing, Cleaning)",
@@ -86,8 +86,8 @@ export const CORE_MODULES: CoreModule[] = [
       },
     ],
     metrics: [
-      { label: "Checkout Speed", value: "< 3 sec" },
-      { label: "Offline Uptime", value: "100%" },
+      { label: "Works Offline", value: "Yes" },
+      { label: "Table Statuses", value: "5 Live" },
       { label: "Receipt Formats", value: "4 Templates" },
     ],
   },
@@ -95,11 +95,11 @@ export const CORE_MODULES: CoreModule[] = [
     slug: "kitchen-kds-cds",
     packageName: "@restorapos/module-kitchen-kds",
     category: "Automation",
-    title: "Kitchen Display (KDS), CDS & KOT Routing",
-    shortTitle: "Kitchen KDS & KOT",
-    tagline: "Zero lost tickets with station-routed KDS screens, audio alerts & live prep timers",
+    title: "Kitchen Screens & Order Tickets",
+    shortTitle: "Kitchen Screens",
+    tagline: "Every order reaches the right kitchen station instantly, with sound alerts",
     description:
-      "Eliminate paper chaos between waiters and chefs. Route every order item automatically to Main Kitchen, Grill, Bar, Dessert, or Fry stations via Go WebSockets, complete with Customer Display System (CDS) and KOT thermal fallback.",
+      "Eliminate paper chaos between waiters and chefs. Route every order item automatically to the Main Kitchen, Grill, Bar, Dessert or Fry station, with a customer display screen and printed KOT slips as a backup.",
     iconName: "ChefHat",
     highlights: [
       "5 dedicated kitchen station queues: Main Kitchen, Grill, Bar, Dessert & Fry",
@@ -131,17 +131,17 @@ export const CORE_MODULES: CoreModule[] = [
     ],
     metrics: [
       { label: "Kitchen Stations", value: "5 Routed" },
-      { label: "Ticket Latency", value: "< 80ms" },
-      { label: "Order Accuracy", value: "99.4%" },
+      { label: "Order Updates", value: "Real-time" },
+      { label: "Alerts", value: "Sound + Screen" },
     ],
   },
   {
     slug: "inventory-bom-purchasing",
     packageName: "@restorapos/module-inventory-bom",
     category: "Automation",
-    title: "Inventory, Recipe BOM & Supplier Purchasing",
-    shortTitle: "Inventory & BOM",
-    tagline: "Control food cost to the gram with automated Bill of Materials deduction",
+    title: "Inventory & Recipe Costing",
+    shortTitle: "Inventory",
+    tagline: "Know your stock and food cost down to the gram",
     description:
       "Connect every menu dish to its exact raw material recipe (BOM). Whenever an item is sold or produced, RestoraPOS ERP automatically deducts stock, triggers low-stock alerts, and updates supplier purchase payables.",
     iconName: "Boxes",
@@ -174,18 +174,18 @@ export const CORE_MODULES: CoreModule[] = [
       },
     ],
     metrics: [
-      { label: "Food Waste Reduction", value: "Up to 22%" },
+      { label: "Waste Tracking", value: "Built-in" },
       { label: "Stock Tracking", value: "Gram-Level" },
-      { label: "Alert Trigger", value: "Real-Time" },
+      { label: "Low-Stock Alerts", value: "Automatic" },
     ],
   },
   {
     slug: "online-ordering-qr-menu",
     packageName: "@restorapos/module-omnichannel",
     category: "Enrichment",
-    title: "Online Ordering, QR Table Menu & Delivery Sync",
-    shortTitle: "Online & QR Ordering",
-    tagline: "Commission-free direct ordering + Foodpanda, Pathao Food & WhatsApp integration",
+    title: "Online Orders & QR Menu",
+    shortTitle: "Online & QR Orders",
+    tagline: "Take direct orders with no commission, and track Foodpanda & Pathao sales",
     description:
       "Launch your own branded Next.js online ordering storefront with live order tracking, table QR self-ordering, and online table reservations — while tracking net revenue across Foodpanda, Pathao Food, and HungryNaki.",
     iconName: "QrCode",
@@ -227,9 +227,9 @@ export const CORE_MODULES: CoreModule[] = [
     slug: "reports-bcg-nbr-finance",
     packageName: "@restorapos/module-finance-nbr",
     category: "Dynamism",
-    title: "10-Module Analytics, BCG Matrix & NBR VAT",
-    shortTitle: "Reports & NBR VAT",
-    tagline: "Executive KPIs, BCG Menu Engineering, Due Register (বাকি খাতা) & Mushak-6.3",
+    title: "Reports & VAT",
+    shortTitle: "Reports & VAT",
+    tagline: "See what sells and what earns, and handle Bangladesh VAT with confidence",
     description:
       "Make data-backed decisions with 10 specialized restaurant reports, one-click Excel (.xlsx) export, daily Income & Expense P&L, and full Bangladesh NBR Mushak-6.3 VAT & BIN compliance.",
     iconName: "BarChart3",
@@ -271,9 +271,9 @@ export const CORE_MODULES: CoreModule[] = [
     slug: "hrm-crm-rbac-saas",
     packageName: "@restorapos/module-hrm-rbac",
     category: "Enrichment",
-    title: "HRM, VIP Loyalty CRM, RBAC & Multi-Tenant",
-    shortTitle: "HRM, CRM & Multi-Branch",
-    tagline: "Manage staff attendance, VIP loyalty, 17 granular permissions & unlimited branches",
+    title: "Staff, Customers & Branches",
+    shortTitle: "Staff & Branches",
+    tagline: "Manage attendance, reward regular guests and control every branch",
     description:
       "Scale effortlessly from a single cafe to a nationwide franchise. Manage 30-day staff attendance and payroll, reward VIP diners with loyalty points, enforce 5-role × 17-permission RBAC, and provision branches from one Super Admin hub.",
     iconName: "Users",
@@ -316,7 +316,7 @@ export const CORE_MODULES: CoreModule[] = [
 export const CRUCIAL_FEATURES = [
   {
     title: "Offline-First POS Billing",
-    desc: "Drift/SQLite local database keeps Flutter terminals running smoothly without internet and auto-syncs to cloud.",
+    desc: "Terminals keep running without internet and sync to the cloud automatically.",
     tag: "Zero Downtime",
   },
   {
@@ -326,7 +326,7 @@ export const CRUCIAL_FEATURES = [
   },
   {
     title: "Station-Routed KDS & Audio Alerts",
-    desc: "Auto-route tickets to Main Kitchen, Grill, Bar, Dessert & Fry stations via real-time Go WebSockets.",
+    desc: "Tickets are routed to Main Kitchen, Grill, Bar, Dessert & Fry stations in real time.",
     tag: "Kitchen",
   },
   {
@@ -477,7 +477,7 @@ export const BUSINESS_SOLUTIONS: BusinessSolution[] = [
     ],
     recommendedModules: ["restaurant-pos-billing", "kitchen-kds-cds", "reports-bcg-nbr-finance"],
     keyBenefits: [
-      { title: "100% Offline-First POS", detail: "Flutter + Drift SQLite keeps counter billing running even with zero internet." },
+      { title: "Works Offline", detail: "Counter billing keeps running even with zero internet." },
       { title: "Customer Display System", detail: "Show guests live items, totals, and QR payment codes to build trust and speed up checkout." },
       { title: "Manager PIN Anti-Fraud", detail: "Lock voids and refunds behind Manager PIN approval with full audit logs." },
     ],
@@ -586,7 +586,7 @@ export const PRICING_TIERS: PricingTier[] = [
     ctaLabel: "Start 14-Day Free Trial",
     highlights: [
       "1 Outlet & 2 POS Terminals (Web + Flutter)",
-      "Offline-First Drift/SQLite Billing & Auto Sync",
+      "Offline billing with automatic sync",
       "Dine-in, Takeaway & Delivery Order Modes",
       "80mm / 58mm Thermal Receipts & KOT Printing",
       "NBR Mushak-6.3 VAT & BIN Compliance",
@@ -648,7 +648,7 @@ export const PRICING_TIERS: PricingTier[] = [
     ctaLabel: "Contact Sales",
     highlights: [
       "Unlimited Outlets & Multi-Tenant Super Admin",
-      "Dedicated Go WebSocket + PostgreSQL 16 Cluster",
+      "Dedicated cloud servers for your group",
       "Custom ERP / Accounting / Hardware Integrations",
       "White-Label Branded Web & Flutter POS Apps",
       "SLA-Backed 99.95% Uptime & On-Site Training",
@@ -685,37 +685,10 @@ export const PRICING_COMPARISON_ROWS: {
   { category: "Enterprise", feature: "Multi-Branch Outlets Included", starter: "1 Outlet", pro: "1 Outlet", enterprise: "Up to 5", custom: "Unlimited" },
 ];
 
-export const TESTIMONIALS = [
-  {
-    quote:
-      "During Friday Kacchi rush our internet dropped for 40 minutes, and RestoraPOS ERP didn't miss a single bill. The Flutter offline sync pushed all 94 invoices to the cloud automatically the second Wi-Fi came back.",
-    author: "Tanvir Ahmed",
-    role: "Managing Partner",
-    restaurant: "Grand Feast Fine Dining, Banani",
-    metric: "Zero downtime during peak rush",
-  },
-  {
-    quote:
-      "The BCG Menu Matrix and Foodpanda/Pathao commission report immediately showed us which combo items were losing money on delivery. Within 30 days we adjusted 6 recipes and lifted net margin by 14%.",
-    author: "Nusrat Jahan",
-    role: "Founder",
-    restaurant: "Saffron Cloud Kitchen, Dhanmondi",
-    metric: "+14% delivery net margin",
-  },
-  {
-    quote:
-      "Our chefs love the 5-station KDS and Bangla kitchen notes, and our accountant saves hours every week with built-in NBR Mushak-6.3 receipts and 1-click Excel exports.",
-    author: "Kamrul Hasan",
-    role: "Operations Director",
-    restaurant: "Spice Courtyard Group (4 Branches)",
-    metric: "38% faster kitchen ticket time",
-  },
-] as const;
-
 export const FAQS = [
   {
     q: "Does RestoraPOS ERP work if my restaurant internet goes down?",
-    a: "Yes. Our Flutter Desktop, Tablet, and Mobile POS terminals use a local Drift/SQLite offline database. You can keep taking Dine-in, Takeaway, and Delivery orders and printing thermal receipts with zero internet. Once connectivity returns, every invoice automatically syncs to PostgreSQL and Supabase Realtime.",
+    a: "Yes. Our Windows, tablet and mobile POS apps store data on the device. You can keep taking Dine-in, Takeaway, and Delivery orders and printing thermal receipts with zero internet. Once connectivity returns, every invoice automatically syncs to PostgreSQL and Supabase Realtime.",
   },
   {
     q: "Is it compliant with Bangladesh NBR Mushak-6.3 VAT & BIN requirements?",

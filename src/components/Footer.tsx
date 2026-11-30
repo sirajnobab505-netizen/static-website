@@ -25,7 +25,7 @@ export function Footer() {
             </Link>
 
             <p className="mt-4 text-sm leading-relaxed text-slate-400">
-              Built with Next.js, Go WebSockets, Flutter Offline-First POS, and PostgreSQL/Supabase Realtime — engineered for high-speed dining rooms, cloud kitchens, and multi-branch franchises.
+              Billing, kitchen screens, inventory, accounts and online ordering in one system — built for restaurants, cafes, cloud kitchens and multi-branch chains in Bangladesh.
             </p>
 
             <div className="mt-6 space-y-3 text-sm">

@@ -80,14 +80,14 @@ export default async function SolutionDetailPage({
           <div className="grid gap-10 lg:grid-cols-12">
             {/* Challenges */}
             <div className="lg:col-span-5">
-              <div className="rounded-2xl border border-rose-100 bg-rose-50/60 p-6">
+              <div className="rounded-2xl border border-slate-200 bg-slate-50 p-6">
                 <h2 className="text-lg font-extrabold text-slate-900">
                   Common {sol.name} Bottlenecks We Solve
                 </h2>
                 <ul className="mt-4 space-y-3">
                   {sol.challenges.map((c) => (
                     <li key={c} className="flex items-start gap-2.5 text-sm text-slate-700">
-                      <AlertCircle className="mt-0.5 h-4.5 w-4.5 shrink-0 text-rose-500" />
+                      <AlertCircle className="mt-0.5 h-4.5 w-4.5 shrink-0 text-slate-500" />
                       <span>{c}</span>
                     </li>
                   ))}

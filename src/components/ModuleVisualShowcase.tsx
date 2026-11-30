@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { SectionHeading } from "./SectionHeading";
 import {
   ArrowRight,
   Boxes,
@@ -24,10 +25,10 @@ function ModulePreviewBanner({ slug }: { slug: string }) {
             className="object-contain p-3 transition duration-300 group-hover:scale-105"
           />
           <span className="absolute left-3 top-3 rounded-full bg-white/95 px-2.5 py-1 text-[10px] font-bold text-brand-700 shadow-sm border border-brand-100">
-            Offline-First Drift SQLite
+            Works Offline
           </span>
           <span className="absolute bottom-3 right-3 rounded-full bg-slate-900/90 px-2.5 py-1 text-[10px] font-bold text-white shadow">
-            &lt; 3 sec Checkout
+            Fast Checkout
           </span>
         </div>
       );
@@ -46,14 +47,14 @@ function ModulePreviewBanner({ slug }: { slug: string }) {
             5 Kitchen Stations
           </span>
           <span className="absolute bottom-3 right-3 rounded-full bg-brand-600 px-2.5 py-1 text-[10px] font-bold text-white shadow">
-            &lt; 80ms WebSocket
+            Instant Updates
           </span>
         </div>
       );
 
     case "inventory-bom-purchasing":
       return (
-        <div className="relative flex h-48 w-full items-center justify-center overflow-hidden rounded-xl bg-gradient-to-br from-amber-50/70 via-white to-brand-50/50 p-4 border border-slate-100">
+        <div className="relative flex h-48 w-full items-center justify-center overflow-hidden rounded-xl bg-gradient-to-br from-brand-50/70 via-white to-slate-50 p-4 border border-slate-100">
           <div className="w-full max-w-sm rounded-xl border border-slate-200 bg-white p-3.5 shadow-md transition duration-300 group-hover:scale-[1.03]">
             <div className="flex items-center justify-between border-b border-slate-100 pb-2 text-xs">
               <span className="inline-flex items-center gap-1.5 font-extrabold text-slate-900">
@@ -87,7 +88,7 @@ function ModulePreviewBanner({ slug }: { slug: string }) {
 
     case "online-ordering-qr-menu":
       return (
-        <div className="relative flex h-48 w-full items-center justify-center overflow-hidden rounded-xl bg-gradient-to-br from-brand-50/80 via-white to-pink-50/50 p-4 border border-slate-100">
+        <div className="relative flex h-48 w-full items-center justify-center overflow-hidden rounded-xl bg-gradient-to-br from-brand-50/80 via-white to-slate-50 p-4 border border-slate-100">
           <div className="flex w-full max-w-sm items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white p-3.5 shadow-md transition duration-300 group-hover:scale-[1.03]">
             <div className="flex-1 space-y-2">
               <div className="text-xs font-extrabold text-slate-900">
@@ -97,10 +98,10 @@ function ModulePreviewBanner({ slug }: { slug: string }) {
                 <span className="rounded-lg bg-brand-50 px-2 py-1.5 text-brand-700">
                   Direct Web (0%)
                 </span>
-                <span className="rounded-lg bg-pink-50 px-2 py-1.5 text-pink-700">
+                <span className="rounded-lg bg-slate-100 px-2 py-1.5 text-slate-700">
                   Foodpanda (28%)
                 </span>
-                <span className="rounded-lg bg-rose-50 px-2 py-1.5 text-rose-700">
+                <span className="rounded-lg bg-slate-100 px-2 py-1.5 text-slate-700">
                   Pathao (25%)
                 </span>
                 <span className="rounded-lg bg-emerald-50 px-2 py-1.5 text-emerald-700">
@@ -185,17 +186,11 @@ export function ModuleVisualShowcase() {
   return (
     <section className="bg-slate-50/70 py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-3xl text-center">
-          <span className="inline-block rounded-full bg-brand-100 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-brand-700">
-            Complete ERP Ecosystem
-          </span>
-          <h2 className="mt-3 text-3xl font-extrabold text-slate-900 sm:text-4xl">
-            Keep Your Restaurant Flawless With 6 Visual ERP Modules
-          </h2>
-          <p className="mt-3 text-base text-slate-600">
-            See every core module at a glance — connected over one PostgreSQL &amp; Supabase Realtime backbone with zero fragmented add-ons.
-          </p>
-        </div>
+        <SectionHeading
+          eyebrow="6 core modules"
+          title="Run every part of your restaurant from one place"
+          subtitle="Each module works on its own, and all of them share the same live data."
+        />
 
         <div className="mt-12 grid gap-7 md:grid-cols-2 lg:grid-cols-3">
           {CORE_MODULES.map((mod) => (
