@@ -35,14 +35,14 @@ export function HeroSection() {
             fill
             priority
             sizes="65vw"
-            className="scale-105 object-cover object-center blur-[2.5px] brightness-[1.2] contrast-[0.94] saturate-[1.08]"
+            className="scale-[1.02] object-cover object-center blur-[1px] brightness-[1.04] contrast-[1.06] saturate-[1.22]"
           />
-          {/* High-Key White Airy Mist Overlay Matching Emerald & White Palette */}
+          {/* Clean Left-Only White Fade (Keeps Right Cafe Vivid & Clear!) */}
           <div
             className="absolute inset-0"
             style={{
               background:
-                "linear-gradient(90deg, #ffffff 0%, rgba(255,255,255,0.96) 14%, rgba(255,255,255,0.42) 38%, rgba(255,255,255,0.18) 88%, rgba(255,255,255,0.85) 100%)",
+                "linear-gradient(90deg, #ffffff 0%, rgba(255,255,255,0.92) 10%, rgba(255,255,255,0) 28%, rgba(255,255,255,0) 95%, rgba(255,255,255,0.45) 100%)",
             }}
           />
           {/* Realistic Glossy Carrara Marble Countertop Surface */}
