@@ -24,22 +24,22 @@ export function HeroSection() {
 
   return (
     <section className="relative overflow-hidden border-b border-slate-200/80 bg-white">
-      {/* Desktop Full-Bleed Marble Counter + POS Hardware Backdrop */}
-      <div className="pointer-events-none absolute inset-0 hidden lg:block">
+      {/* Desktop / Tablet Side-by-Side Marble Counter + POS Hardware Scene (Cleanly Cropped, Zero Baked Text) */}
+      <div className="pointer-events-none absolute inset-y-0 right-0 hidden w-[55%] md:block">
         <Image
-          src="/images/hero/restorapos-counter-banner.jpg"
+          src="/images/hero/pos-counter-scene.jpg"
           alt="RestoraPOS ERP Touchscreen POS Terminal, Mobile App, Barcode Scanner and Thermal Receipt Printer on a Restaurant Counter"
           fill
           priority
-          sizes="100vw"
-          className="object-cover object-right"
+          sizes="56vw"
+          className="object-cover object-center"
         />
-        {/* Clean Pure-White Mask Covering Left Baked-In Text, Fading Seamlessly Before the Plant & POS */}
+        {/* Soft Left-Edge White Feather Blending Seamlessly Into the White Left Column */}
         <div
-          className="absolute inset-0"
+          className="absolute inset-y-0 left-0 w-28"
           style={{
             background:
-              "linear-gradient(90deg, #ffffff 0%, #ffffff 42.5%, rgba(255,255,255,0.96) 45.5%, rgba(255,255,255,0) 50.5%)",
+              "linear-gradient(90deg, #ffffff 0%, rgba(255,255,255,0.82) 45%, rgba(255,255,255,0) 100%)",
           }}
         />
       </div>
@@ -79,9 +79,9 @@ export function HeroSection() {
 
       {/* Hero Foreground Content */}
       <div className="relative z-20 mx-auto max-w-7xl px-4 pb-16 pt-12 sm:px-6 sm:pb-20 sm:pt-16 lg:px-8 lg:pb-24 lg:pt-20">
-        <div className="grid items-center gap-10 lg:grid-cols-12">
+        <div className="grid items-center gap-8 md:grid-cols-12">
           {/* Left Crisp SEO Copy, Pill CTA & 4 Feature Pillars */}
-          <div className="lg:col-span-6">
+          <div className="md:col-span-6 lg:col-span-6">
             {/* Soft Green Pill Tagline */}
             <div className="inline-flex items-center gap-2 rounded-full bg-brand-100/90 px-4 py-1.5 text-xs font-bold text-brand-800 sm:text-sm">
               <Utensils className="h-3.5 w-3.5 text-brand-600" />
@@ -135,16 +135,16 @@ export function HeroSection() {
             </div>
           </div>
 
-          {/* Mobile / Tablet Hardware Preview Image (Desktop shows full-bleed backdrop) */}
-          <div className="lg:col-span-6 lg:hidden">
-            <div className="relative h-64 w-full overflow-hidden rounded-2xl border border-slate-200 shadow-lg sm:h-80">
+          {/* Mobile-Only Clean Hardware Preview Image */}
+          <div className="md:hidden">
+            <div className="relative h-64 w-full overflow-hidden rounded-2xl border border-slate-200 shadow-lg sm:h-72">
               <Image
-                src="/images/hero/restorapos-counter-banner.jpg"
+                src="/images/hero/pos-counter-scene.jpg"
                 alt="RestoraPOS ERP POS Terminal, Smartphone App, Scanner and Printer"
                 fill
                 priority
                 sizes="100vw"
-                className="object-cover object-right"
+                className="object-cover object-center"
               />
             </div>
           </div>
