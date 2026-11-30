@@ -22,6 +22,7 @@ import {
   TESTIMONIALS,
 } from "@/data/posData";
 import { HeroSection } from "@/components/HeroSection";
+import { VisualProductShowcase } from "@/components/VisualProductShowcase";
 import { EcosystemTabs } from "@/components/EcosystemTabs";
 import { PricingSection } from "@/components/PricingSection";
 import { FaqAccordion } from "@/components/FaqAccordion";
@@ -81,6 +82,9 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* 2.5 Visual 5-Card Hardware & Screen Showcase */}
+      <VisualProductShowcase />
 
       {/* 3. Core 6 ERP Modules ("Keep Your Restaurant Flawless With RestoraPOS ERP") */}
       <section className="bg-slate-50/70 py-20">

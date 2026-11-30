@@ -8,6 +8,7 @@ import {
   PLATFORM_ARCHITECTURE,
   TEN_REPORT_MODULES,
 } from "@/data/posData";
+import { VisualProductShowcase } from "@/components/VisualProductShowcase";
 
 export const metadata: Metadata = {
   title: "All Features, 10-Module Reports & Architecture",
@@ -33,6 +34,9 @@ export default function FeaturesPage() {
           </p>
         </div>
       </section>
+
+      {/* Visual 5-Card Hardware Showcase */}
+      <VisualProductShowcase />
 
       {/* 6 Core Modules Detailed */}
       <section className="bg-white py-16">
