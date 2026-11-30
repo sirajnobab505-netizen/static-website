@@ -22,7 +22,12 @@
 }
 
 .bg-mint-wash {
-  background: linear-gradient(180deg, #e5f9ed 0%, #eefcf3 58%, #ffffff 100%);
+  background: radial-gradient(
+      900px 420px at 50% 0%,
+      rgba(0, 166, 81, 0.045),
+      transparent 70%
+    ),
+    #ffffff;
 }
 
 @keyframes cursorBlink {

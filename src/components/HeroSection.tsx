@@ -58,8 +58,8 @@ export function HeroSection() {
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         {/* Centered Hero Headline + Typewriter */}
         <div className="mx-auto max-w-4xl text-center">
-          <h1 className="text-3xl font-extrabold leading-tight tracking-tight text-slate-900 sm:text-5xl lg:text-[3.35rem]">
-            RestoraPOS ERP Versatile and Secure
+          <h1 className="text-3xl font-extrabold leading-tight tracking-tight text-slate-900 sm:text-4xl lg:text-[2.9rem]">
+            RestoraPOS ERP — Versatile &amp; Secure
             <span className="mt-2 block min-h-[1.25em] text-brand-500">
               {typedText}
               <span className="typewriter-cursor" aria-hidden="true" />
@@ -93,7 +93,7 @@ export function HeroSection() {
         </div>
 
         {/* Centered Full-Width White Showcase Card with Floating KPI Cards + Interactive POS */}
-        <div className="relative mx-auto mt-12 max-w-5xl rounded-3xl border border-emerald-100/80 bg-white p-5 shadow-[0_24px_70px_-20px_rgba(15,23,42,0.12)] sm:p-8">
+        <div className="relative mx-auto mt-12 max-w-5xl rounded-3xl border border-slate-200/90 bg-white p-5 shadow-[0_24px_70px_-20px_rgba(15,23,42,0.12)] sm:p-8">
           {/* Top Mode Switcher Strip */}
           <div className="mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
             <div className="flex items-center gap-2 text-xs font-bold text-slate-700">
