@@ -8,12 +8,11 @@ import {
   PLATFORM_ARCHITECTURE,
   TEN_REPORT_MODULES,
 } from "@/data/posData";
-import { VisualProductShowcase } from "@/components/VisualProductShowcase";
 
 export const metadata: Metadata = {
-  title: "All Features, 10-Module Reports & Architecture",
+  title: "All Features, 10 Reports & Device Support",
   description:
-    "Explore every feature of RestoraPOS ERP: offline-first Flutter & Web POS, 5-station KDS, Recipe BOM inventory, NBR Mushak-6.3 VAT, bKash/Nagad/SSLCommerz, Foodpanda/Pathao tracking, and 10 analytics reports.",
+    "Explore every feature of RestoraPOS: offline billing, 5-station kitchen screens, recipe stock tracking, NBR Mushak-6.3 VAT receipts, bKash/Nagad payments, Foodpanda & Pathao tracking, and 10 daily reports.",
   alternates: { canonical: "/features" },
 };
 
@@ -27,16 +26,13 @@ export default function FeaturesPage() {
             Full Product Capabilities
           </span>
           <h1 className="mx-auto mt-4 max-w-3xl text-4xl font-extrabold text-slate-900 sm:text-5xl">
-            Every Module &amp; Feature Inside RestoraPOS ERP
+            Every Module &amp; Feature Inside RestoraPOS
           </h1>
           <p className="mx-auto mt-4 max-w-2xl text-base text-slate-600 sm:text-lg">
-            Engineered as one unified restaurant operating system — from sub-second offline counter billing to boardroom BCG profitability reports.
+            One connected restaurant system — from fast offline counter billing to daily profit and VAT reports.
           </p>
         </div>
       </section>
-
-      {/* Visual 5-Card Hardware Showcase */}
-      <VisualProductShowcase />
 
       {/* 6 Core Modules Detailed */}
       <section className="bg-white py-16">
@@ -146,10 +142,10 @@ export default function FeaturesPage() {
             <div>
               <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-100 px-3 py-1 text-xs font-bold text-brand-700">
                 <Layers className="h-3.5 w-3.5" />
-                Modern Stack
+                Flexible Hardware
               </span>
               <h2 className="mt-3 text-2xl font-extrabold text-slate-900 sm:text-3xl">
-                Multi-Platform Architecture
+                Works on Every Device You Already Own
               </h2>
               <div className="mt-6 space-y-3">
                 {PLATFORM_ARCHITECTURE.map((a) => (

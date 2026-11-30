@@ -59,7 +59,7 @@ function ModulePreviewBanner({ slug }: { slug: string }) {
             <div className="flex items-center justify-between border-b border-slate-100 pb-2 text-xs">
               <span className="inline-flex items-center gap-1.5 font-extrabold text-slate-900">
                 <Boxes className="h-4 w-4 text-brand-600" />
-                Recipe BOM Auto-Deduction
+                Auto Recipe Stock
               </span>
               <span className="rounded bg-brand-100 px-2 py-0.5 text-[10px] font-bold text-brand-700">
                 Live Stock
@@ -96,16 +96,16 @@ function ModulePreviewBanner({ slug }: { slug: string }) {
               </div>
               <div className="grid grid-cols-2 gap-1.5 text-[10px] font-bold">
                 <span className="rounded-lg bg-brand-50 px-2 py-1.5 text-brand-700">
-                  Direct Web (0%)
+                  Direct Web (0% Fee)
                 </span>
                 <span className="rounded-lg bg-slate-100 px-2 py-1.5 text-slate-700">
-                  Foodpanda (28%)
+                  Foodpanda
                 </span>
                 <span className="rounded-lg bg-slate-100 px-2 py-1.5 text-slate-700">
-                  Pathao (25%)
+                  Pathao Food
                 </span>
                 <span className="rounded-lg bg-emerald-50 px-2 py-1.5 text-emerald-700">
-                  WhatsApp Bot
+                  WhatsApp Orders
                 </span>
               </div>
             </div>
@@ -124,7 +124,7 @@ function ModulePreviewBanner({ slug }: { slug: string }) {
             <div className="col-span-7">
               <div className="flex items-center gap-1 text-[11px] font-extrabold text-slate-900">
                 <TrendingUp className="h-3.5 w-3.5 text-brand-600" />
-                BCG Matrix &amp; 10 Reports
+                10 Profit &amp; VAT Reports
               </div>
               <div className="mt-2.5 flex h-16 items-end gap-1.5">
                 {[42, 60, 50, 78, 88, 100].map((h, i) => (
@@ -156,10 +156,10 @@ function ModulePreviewBanner({ slug }: { slug: string }) {
             <div className="flex items-center justify-between border-b border-slate-100 pb-2 text-xs">
               <span className="inline-flex items-center gap-1.5 font-extrabold text-slate-900">
                 <Users className="h-4 w-4 text-brand-600" />
-                HRM, RBAC &amp; Multi-Branch
+                Staff, Loyalty &amp; Branches
               </span>
               <span className="inline-flex items-center gap-1 rounded bg-brand-100 px-2 py-0.5 text-[10px] font-bold text-brand-700">
-                <ShieldCheck className="h-3 w-3" /> 5×17 RBAC
+                <ShieldCheck className="h-3 w-3" /> 5 Staff Roles
               </span>
             </div>
             <div className="mt-2.5 grid grid-cols-3 gap-2 text-center text-[10px]">
@@ -173,7 +173,7 @@ function ModulePreviewBanner({ slug }: { slug: string }) {
               </div>
               <div className="rounded-lg bg-slate-50 p-2">
                 <div className="font-extrabold text-slate-900">EN / বাংলা</div>
-                <div className="text-slate-500">Multi-Tenant</div>
+                <div className="text-slate-500">Multi-Branch</div>
               </div>
             </div>
           </div>
@@ -218,11 +218,11 @@ export function ModuleVisualShowcase() {
                   {mod.tagline}.
                 </p>
 
-                <ul className="mt-4 space-y-1.5">
+                <ul className="mt-4 space-y-2">
                   {mod.highlights.slice(0, 2).map((h) => (
-                    <li key={h} className="flex items-start gap-2 text-xs text-slate-600">
+                    <li key={h} className="flex items-start gap-2 text-xs leading-relaxed text-slate-600">
                       <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-brand-500" />
-                      <span className="line-clamp-1">{h}</span>
+                      <span>{h}</span>
                     </li>
                   ))}
                 </ul>

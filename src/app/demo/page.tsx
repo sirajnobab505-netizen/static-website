@@ -28,7 +28,7 @@ export default function DemoPage() {
               See RestoraPOS ERP Running With Your Own Menu
             </h1>
             <p className="mt-4 text-base leading-relaxed text-slate-600">
-              Book a 15-minute live demo with our hospitality onboarding team. We will walk you through offline Flutter POS billing, 5-station KDS, NBR Mushak-6.3 VAT receipts, bKash/Nagad verification, and BCG menu reports.
+              Book a 15-minute live walkthrough with our onboarding team. We will show you offline billing, kitchen screens, NBR Mushak-6.3 VAT receipts, bKash/Nagad checkout, and daily profit reports using your own menu.
             </p>
 
             <div className="mt-8 space-y-4">
@@ -41,7 +41,7 @@ export default function DemoPage() {
                 {
                   icon: ShieldCheck,
                   title: "No Credit Card Required",
-                  desc: "Test every Web POS, KDS, and Online Ordering feature risk-free for 14 days.",
+                  desc: "Test billing, kitchen screens, inventory, and online ordering risk-free for 14 days.",
                 },
                 {
                   icon: CheckCircle2,

@@ -3,7 +3,7 @@
 export interface CoreModule {
   slug: string;
   packageName: string;
-  category: "Automation" | "Dynamism" | "Enrichment";
+  category: "Front of House" | "Kitchen" | "Inventory" | "Online & Delivery" | "Finance & VAT" | "Team & Growth";
   title: string;
   shortTitle: string;
   tagline: string;
@@ -52,7 +52,7 @@ export const CORE_MODULES: CoreModule[] = [
   {
     slug: "restaurant-pos-billing",
     packageName: "@restorapos/module-pos-core",
-    category: "Dynamism",
+    category: "Front of House",
     title: "Billing & Table Management",
     shortTitle: "Billing & Tables",
     tagline: "Fast billing that keeps working offline, with a live table map",
@@ -69,7 +69,7 @@ export const CORE_MODULES: CoreModule[] = [
       {
         title: "Offline-First Multi-Device Sync",
         detail:
-          "Flutter POS terminals run locally on Drift/SQLite and automatically sync to PostgreSQL & Supabase Realtime once reconnected.",
+          "Your counter and tablet POS apps save orders locally when offline and automatically sync to the cloud once reconnected.",
       },
       {
         title: "MFS & Card Payment Verification",
@@ -96,7 +96,7 @@ export const CORE_MODULES: CoreModule[] = [
   {
     slug: "kitchen-kds-cds",
     packageName: "@restorapos/module-kitchen-kds",
-    category: "Automation",
+    category: "Kitchen",
     title: "Kitchen Screens & Order Tickets",
     shortTitle: "Kitchen Screens",
     tagline: "Every order reaches the right kitchen station instantly, with sound alerts",
@@ -105,7 +105,7 @@ export const CORE_MODULES: CoreModule[] = [
     iconName: "ChefHat",
     highlights: [
       "5 dedicated kitchen station queues: Main Kitchen, Grill, Bar, Dessert & Fry",
-      "Real-time WebSocket ticket broadcast with audio alerts and 1-tap bump to Ready",
+      "Instant kitchen ticket alerts with sound and 1-tap mark as Ready",
       "Customer Display System (CDS) showing live itemized cart, VAT & QR payment on counter screens",
       "Instant spice-level & modifier callouts (e.g., Extra Hot Naga, No Onion, Bangla Kitchen Notes)",
     ],
@@ -140,7 +140,7 @@ export const CORE_MODULES: CoreModule[] = [
   {
     slug: "inventory-bom-purchasing",
     packageName: "@restorapos/module-inventory-bom",
-    category: "Automation",
+    category: "Kitchen",
     title: "Inventory & Recipe Costing",
     shortTitle: "Inventory",
     tagline: "Know your stock and food cost down to the gram",
@@ -148,7 +148,7 @@ export const CORE_MODULES: CoreModule[] = [
       "Connect every menu dish to its exact raw material recipe (BOM). Whenever an item is sold or produced, RestoraPOS ERP automatically deducts stock, triggers low-stock alerts, and updates supplier purchase payables.",
     iconName: "Boxes",
     highlights: [
-      "Recipe Bill of Materials (BOM) linking dishes to exact ingredient weights and costs",
+      "Link every menu dish to its exact recipe ingredients and unit costs",
       "Real-time raw material stock monitoring with minimum threshold alerts",
       "Purchase orders, supplier invoice entry, and automated supplier payable ledger",
       "Food margin variance tracking comparing theoretical recipe cost vs. actual usage & waste",
@@ -184,7 +184,7 @@ export const CORE_MODULES: CoreModule[] = [
   {
     slug: "online-ordering-qr-menu",
     packageName: "@restorapos/module-omnichannel",
-    category: "Enrichment",
+    category: "Online & Delivery",
     title: "Online Orders & QR Menu",
     shortTitle: "Online & QR Orders",
     tagline: "Take direct orders with no commission, and track Foodpanda & Pathao sales",
@@ -192,10 +192,10 @@ export const CORE_MODULES: CoreModule[] = [
       "Launch your own branded Next.js online ordering storefront with live order tracking, table QR self-ordering, and online table reservations — while tracking net revenue across Foodpanda, Pathao Food, and HungryNaki.",
     iconName: "QrCode",
     highlights: [
-      "Branded SEO-friendly Next.js online menu with search, dietary/Halal tags, cart & checkout",
+      "Your own online menu with search, Halal tags, cart and direct checkout",
       "Table QR self-ordering that fires orders directly into POS & KDS without waiter bottlenecks",
-      "Live customer order tracking page synced in real time via Supabase",
-      "Delivery aggregator commission tracker for Foodpanda (28%), Pathao Food (25%) & HungryNaki (20%)",
+      "Live order status tracking page so guests see when food is ready",
+      "Track commissions and net payouts across Foodpanda, Pathao Food and HungryNaki",
     ],
     capabilities: [
       {
@@ -228,7 +228,7 @@ export const CORE_MODULES: CoreModule[] = [
   {
     slug: "reports-bcg-nbr-finance",
     packageName: "@restorapos/module-finance-nbr",
-    category: "Dynamism",
+    category: "Front of House",
     title: "Reports & VAT",
     shortTitle: "Reports & VAT",
     tagline: "See what sells and what earns, and handle Bangladesh VAT with confidence",
@@ -236,8 +236,8 @@ export const CORE_MODULES: CoreModule[] = [
       "Make data-backed decisions with 10 specialized restaurant reports, one-click Excel (.xlsx) export, daily Income & Expense P&L, and full Bangladesh NBR Mushak-6.3 VAT & BIN compliance.",
     iconName: "BarChart3",
     highlights: [
-      "10 built-in reports: Sales Summary, BCG Menu Matrix, Waste, Food Margin, Due Register (বাকি খাতা), Waiter Performance, Purchase, Complimentary, Discounts Audit & Category Sales",
-      "BCG Menu Profitability Matrix classifying dishes into Stars, Plowhorses, Puzzles & Dogs",
+      "10 built-in reports: Sales, Menu Profitability, Waste, Food Margin, Due Register (বাকি খাতা), Waiter Performance, Purchases, Complimentary, Discounts & Categories",
+      "Menu Profitability report showing your best-selling and highest-margin dishes",
       "Full NBR Mushak-6.3 VAT, Supplementary Duty (SD), Service Charge & BIN receipt compliance",
       "One-click Excel (.xlsx) export and real-time Executive Analytics Dashboard",
     ],
@@ -272,7 +272,7 @@ export const CORE_MODULES: CoreModule[] = [
   {
     slug: "hrm-crm-rbac-saas",
     packageName: "@restorapos/module-hrm-rbac",
-    category: "Enrichment",
+    category: "Online & Delivery",
     title: "Staff, Customers & Branches",
     shortTitle: "Staff & Branches",
     tagline: "Manage attendance, reward regular guests and control every branch",
@@ -282,8 +282,8 @@ export const CORE_MODULES: CoreModule[] = [
     highlights: [
       "30-day staff attendance tracking, shift rosters, and payroll calculation",
       "VIP Customer CRM with loyalty points, lifetime spend tracking & redemption at checkout",
-      "Granular RBAC across 5 roles (Admin, Manager, Cashier, Waiter, Chef) × 17 permissions with screen masking",
-      "Bilingual English & Bangla (বাংলা) UI toggle plus Multi-Tenant SaaS Admin for franchises",
+      "5 staff roles (Admin, Manager, Cashier, Waiter, Chef) with 17 permission controls",
+      "Bilingual English & Bangla (বাংলা) interface plus multi-branch control",
     ],
     capabilities: [
       {
@@ -352,7 +352,7 @@ export const CRUCIAL_FEATURES = [
     tag: "Analytics",
   },
   {
-    title: "Recipe BOM & Kitchen Waste Log",
+    title: "Recipe Costing & Kitchen Waste Log",
     desc: "Auto-deduct raw ingredients per dish sold and log spoilage/waste to protect your food cost percentage.",
     tag: "Inventory",
   },
@@ -380,9 +380,9 @@ export const CRUCIAL_FEATURES = [
 
 export const TEN_REPORT_MODULES = [
   { name: "Sales Summary", desc: "Hourly, daily & channel-wise gross/net revenue breakdown" },
-  { name: "BCG Menu Matrix", desc: "Profitability vs. popularity quadrant analysis for menu engineering" },
+  { name: "Menu Profitability", desc: "Profitability vs. popularity quadrant analysis for menu engineering" },
   { name: "Waste & Spoilage", desc: "Tracked kitchen waste cost by ingredient, reason & shift" },
-  { name: "Food Margin Report", desc: "Recipe BOM cost vs. selling price margin per dish" },
+  { name: "Food Margin Report", desc: "Recipe Costing cost vs. selling price margin per dish" },
   { name: "Due Register (বাকি খাতা)", desc: "Customer & corporate credit balances with payment history" },
   { name: "Waiter Performance", desc: "Orders handled, total sales & average check by staff" },
   { name: "Purchase Report", desc: "Raw material procurement volume & supplier invoice ledger" },
@@ -394,23 +394,23 @@ export const TEN_REPORT_MODULES = [
 export const PLATFORM_ARCHITECTURE = [
   {
     layer: "Web POS & Online Storefront",
-    tech: "Next.js App Router + TypeScript + Tailwind",
-    detail: "SEO-ready customer ordering portal, QR menu, live order tracker, and full browser-based Web POS ERP.",
+    tech: "Any Modern Browser",
+    detail: "Run billing, reports, QR menus, and your online ordering page directly in Chrome, Edge, or Safari.",
   },
   {
-    layer: "Real-Time Core API & Hub",
-    tech: "Go 1.22 + Gorilla WebSocket + JWT",
-    detail: "Ultra-low-latency REST API & WebSocket event hub broadcasting orders, KDS bumps, and table changes.",
+    layer: "Instant Counter-to-Kitchen Sync",
+    tech: "Real-Time Cloud Sync",
+    detail: "Orders, kitchen updates, and table status changes sync across all screens in real time.",
   },
   {
     layer: "Desktop, Tablet & Mobile POS",
-    tech: "Flutter 3 + Drift/SQLite Offline DB",
-    detail: "Native Windows, Android, and Web POS/KDS/Waiter apps that work 100% offline with automatic cloud sync.",
+    tech: "Windows, Android & Tablets",
+    detail: "Fast counter, kitchen, and waiter apps that keep working offline and sync automatically.",
   },
   {
-    layer: "Cloud Database & Multi-Tenant",
-    tech: "PostgreSQL 16 + Supabase Realtime",
-    detail: "15 relational POS tables + RLS-secured real-time cloud tables for multi-branch & SaaS tenant isolation.",
+    layer: "Secure Cloud Backup & Branches",
+    tech: "Automatic Cloud Backup",
+    detail: "Every branch stays securely isolated with live cloud backup and central owner access.",
   },
 ] as const;
 
@@ -419,9 +419,9 @@ export const INTEGRATIONS = [
   { name: "Nagad", category: "MFS & TrxID Verify", badge: "Bangladesh" },
   { name: "Rocket", category: "MFS & TrxID Verify", badge: "Bangladesh" },
   { name: "SSLCommerz", category: "Online Payment Gateway", badge: "Cards & MFS" },
-  { name: "Foodpanda", category: "28% Commission Tracker", badge: "Delivery" },
-  { name: "Pathao Food", category: "25% Commission Tracker", badge: "Delivery" },
-  { name: "HungryNaki", category: "20% Commission Tracker", badge: "Delivery" },
+  { name: "Foodpanda", category: "Commission & Payout Tracker", badge: "Delivery" },
+  { name: "Pathao Food", category: "Commission & Payout Tracker", badge: "Delivery" },
+  { name: "HungryNaki", category: "Commission & Payout Tracker", badge: "Delivery" },
   { name: "NBR Mushak-6.3", category: "VAT & BIN Compliance", badge: "Tax Ready" },
   { name: "WhatsApp", category: "Orders & Digital Receipts", badge: "Messaging" },
   { name: "City Bank POS", category: "EDC Card Terminal", badge: "Banking" },
@@ -461,9 +461,9 @@ export const BUSINESS_SOLUTIONS: BusinessSolution[] = [
     ],
     recommendedModules: ["online-ordering-qr-menu", "kitchen-kds-cds", "inventory-bom-purchasing"],
     keyBenefits: [
-      { title: "Net Aggregator Revenue", detail: "Automatically calculate net payout after Foodpanda (28%), Pathao Food (25%), and HungryNaki (20%) commissions." },
-      { title: "Zero-Commission Direct Store", detail: "Convert repeat buyers to your own Next.js ordering portal with live order tracking." },
-      { title: "Gram-Level Recipe BOM", detail: "Auto-deduct packaging and raw ingredients on every delivery order." },
+      { title: "Net Aggregator Revenue", detail: "Automatically calculate net payout after Foodpanda, Pathao Food, and HungryNaki commissions." },
+      { title: "Zero-Commission Direct Store", detail: "Convert repeat buyers to your own online ordering portal with live order tracking." },
+      { title: "Gram-Level Recipe Costing", detail: "Auto-deduct packaging and raw ingredients on every delivery order." },
     ],
   },
   {
@@ -506,7 +506,7 @@ export const BUSINESS_SOLUTIONS: BusinessSolution[] = [
     slug: "bakery-confectionery",
     name: "Bakery & Confectionery",
     badge: "Batch Production",
-    shortDesc: "Recipe BOM batch production, raw material stock alerts, wastage logs & fast counter POS.",
+    shortDesc: "Recipe Costing batch production, raw material stock alerts, wastage logs & fast counter POS.",
     heroSubtitle: "Manage daily baking batches, shelf-life waste tracking, and multi-outlet counter sales effortlessly.",
     challenges: [
       "High daily spoilage of perishable baked goods",
@@ -535,7 +535,7 @@ export const BUSINESS_SOLUTIONS: BusinessSolution[] = [
     keyBenefits: [
       { title: "Multi-Tenant Super Admin", detail: "Provision new outlets, manage SaaS feature gates, and monitor cloud sync status centrally." },
       { title: "5 Roles × 17 RBAC Permissions", detail: "Enforce strict role-based screen masking across cashiers, waiters, chefs, and branch managers." },
-      { title: "Consolidated Excel Exports", detail: "Compare BCG Menu Matrix, food margins, and Z-Reports across all branches in 1 click." },
+      { title: "Consolidated Excel Exports", detail: "Compare Menu Profitability, food margins, and Z-Reports across all branches in 1 click." },
     ],
   },
   {
@@ -587,7 +587,7 @@ export const PRICING_TIERS: PricingTier[] = [
     priceAnnualUSD: 31,
     ctaLabel: "Start 14-Day Free Trial",
     highlights: [
-      "1 Outlet & 2 POS Terminals (Web + Flutter)",
+      "1 Outlet & 2 POS Terminals (Web, Windows, Android)",
       "Offline billing with automatic sync",
       "Dine-in, Takeaway & Delivery Order Modes",
       "80mm / 58mm Thermal Receipts & KOT Printing",
@@ -611,11 +611,11 @@ export const PRICING_TIERS: PricingTier[] = [
     highlights: [
       "Everything in Starter, plus:",
       "Visual Floor Plan (Zones, Shift & Merge Tables)",
-      "5-Station Kitchen Display System (KDS) & CDS",
-      "Recipe BOM Inventory, Purchasing & Waste Logs",
+      "5-Station Kitchen Screen & Customer Order Display",
+      "Recipe & Ingredient Stock, Purchasing & Waste Logs",
       "QR Table Ordering & Branded Online Storefront",
       "Foodpanda, Pathao Food & HungryNaki Commission Tracker",
-      "All 10 Analytics Reports + BCG Matrix + Excel Export",
+      "All 10 Daily & Profit Reports + Excel Export",
       "Anti-Fraud Manager PIN Void Audit & Due Register (বাকি খাতা)",
     ],
   },
@@ -634,7 +634,7 @@ export const PRICING_TIERS: PricingTier[] = [
       "30-Day Staff HRM Attendance & Payroll Module",
       "VIP Customer Loyalty CRM & WhatsApp Receipts",
       "SSLCommerz & Bank EDC POS Integration",
-      "Granular RBAC (5 Roles × 17 Permissions + Masking)",
+      "Staff Roles & Permissions (5 Roles × 17 Controls)",
       "Dedicated Onboarding & Priority 24/7 Support",
       "Custom Domain for Online Ordering Portal",
     ],
@@ -649,11 +649,11 @@ export const PRICING_TIERS: PricingTier[] = [
     priceAnnualUSD: null,
     ctaLabel: "Contact Sales",
     highlights: [
-      "Unlimited Outlets & Multi-Tenant Super Admin",
+      "Unlimited Outlets & Central Franchise Admin",
       "Dedicated cloud servers for your group",
       "Custom ERP / Accounting / Hardware Integrations",
-      "White-Label Branded Web & Flutter POS Apps",
-      "SLA-Backed 99.95% Uptime & On-Site Training",
+      "Custom Branded Web & Mobile POS Apps",
+      "Priority Dedicated Support & On-Site Training",
     ],
   },
 ];
@@ -666,7 +666,7 @@ export const PRICING_COMPARISON_ROWS: {
   enterprise: boolean | string;
   custom: boolean | string;
 }[] = [
-  { category: "POS & Floor", feature: "Web POS + Flutter Offline-First App", starter: true, pro: true, enterprise: true, custom: true },
+  { category: "POS & Floor", feature: "Web, Windows & Android Offline-Ready POS", starter: true, pro: true, enterprise: true, custom: true },
   { category: "POS & Floor", feature: "Visual Drag-and-Drop Floor Plan & Merge", starter: false, pro: true, enterprise: true, custom: true },
   { category: "POS & Floor", feature: "Split-Bill & Manager PIN Void Audit", starter: true, pro: true, enterprise: true, custom: true },
   { category: "POS & Floor", feature: "NBR Mushak-6.3 VAT & QR Brand Receipts", starter: true, pro: true, enterprise: true, custom: true },
@@ -674,23 +674,23 @@ export const PRICING_COMPARISON_ROWS: {
   { category: "Kitchen", feature: "Customer Display System (CDS)", starter: false, pro: true, enterprise: true, custom: true },
   { category: "Kitchen", feature: "Kitchen Waste & Spoilage Audit Log", starter: false, pro: true, enterprise: true, custom: true },
   { category: "Inventory", feature: "Raw Material Stock & Low-Stock Alerts", starter: "Basic", pro: true, enterprise: true, custom: true },
-  { category: "Inventory", feature: "Recipe BOM Production & Supplier Payables", starter: false, pro: true, enterprise: true, custom: true },
-  { category: "Omnichannel", feature: "Branded Next.js Online Ordering & Live Tracker", starter: false, pro: true, enterprise: true, custom: true },
+  { category: "Inventory", feature: "Recipe Costing, Stock & Supplier Payables", starter: false, pro: true, enterprise: true, custom: true },
+  { category: "Omnichannel", feature: "Your Own Online Ordering & Live Order Tracker", starter: false, pro: true, enterprise: true, custom: true },
   { category: "Omnichannel", feature: "QR Table Self-Ordering & Reservations", starter: false, pro: true, enterprise: true, custom: true },
   { category: "Omnichannel", feature: "Foodpanda / Pathao / HungryNaki Net Tracker", starter: false, pro: true, enterprise: true, custom: true },
   { category: "Omnichannel", feature: "WhatsApp Orders & Digital Receipt Alerts", starter: false, pro: false, enterprise: true, custom: true },
-  { category: "Finance", feature: "10-Module Reports + BCG Matrix + Excel Export", starter: "3 Reports", pro: "All 10", enterprise: "All 10", custom: "Custom BI" },
+  { category: "Finance", feature: "10 Daily & Profit Reports + Excel Export", starter: "3 Reports", pro: "All 10", enterprise: "All 10", custom: "Custom BI" },
   { category: "Finance", feature: "Due Register (বাকি খাতা) & Daily P&L Ledger", starter: false, pro: true, enterprise: true, custom: true },
   { category: "Finance", feature: "bKash / Nagad / Rocket / SSLCommerz", starter: "Manual", pro: "TrxID Verify", enterprise: "Full Gateway", custom: "Full Gateway" },
   { category: "Enterprise", feature: "30-Day Staff HRM Attendance & VIP CRM", starter: false, pro: false, enterprise: true, custom: true },
-  { category: "Enterprise", feature: "Granular RBAC (5 Roles × 17 Permissions)", starter: "Basic", pro: true, enterprise: true, custom: true },
+  { category: "Enterprise", feature: "Staff Roles & Access Control (5 Roles × 17)", starter: "Basic", pro: true, enterprise: true, custom: true },
   { category: "Enterprise", feature: "Multi-Branch Outlets Included", starter: "1 Outlet", pro: "1 Outlet", enterprise: "Up to 5", custom: "Unlimited" },
 ];
 
 export const FAQS = [
   {
     q: "Does RestoraPOS ERP work if my restaurant internet goes down?",
-    a: "Yes. Our Windows, tablet and mobile POS apps store data on the device. You can keep taking Dine-in, Takeaway, and Delivery orders and printing thermal receipts with zero internet. Once connectivity returns, every invoice automatically syncs to PostgreSQL and Supabase Realtime.",
+    a: "Yes. Our Windows, tablet and mobile POS apps store data on the device. You can keep taking Dine-in, Takeaway, and Delivery orders and printing thermal receipts with zero internet. Once the internet returns, every invoice automatically syncs to your cloud account.",
   },
   {
     q: "Is it compliant with Bangladesh NBR Mushak-6.3 VAT & BIN requirements?",
@@ -702,7 +702,7 @@ export const FAQS = [
   },
   {
     q: "How does Foodpanda, Pathao Food, and HungryNaki tracking work?",
-    a: "The Omnichannel module records delivery aggregator orders with their respective commission rates (e.g., Foodpanda 28%, Pathao Food 25%, HungryNaki 20%), rider tracking, and real-time net payout calculations so you always know your true delivery profit.",
+    a: "The Delivery module lets you set your actual commission rate for Foodpanda, Pathao Food, and HungryNaki, track riders, and see your real net payout after fees.",
   },
   {
     q: "Does the software support both English and Bangla (বাংলা)?",
@@ -714,10 +714,10 @@ export const FAQS = [
   },
   {
     q: "How does RestoraPOS ERP prevent cashier fraud or unauthorized voids?",
-    a: "Every void, refund, or manual discount requires a Manager PIN and is permanently recorded in the Void Audit Log. Combined with 5-role × 17-permission RBAC and screen masking, staff only see what their role permits.",
+    a: "Every void, refund, or manual discount requires a Manager PIN and is permanently recorded in the Void Audit Log. Combined with 5 staff roles and 17 permission controls, staff only see the screens you allow.",
   },
   {
     q: "Can I manage multiple branches or franchises from one dashboard?",
-    a: "Yes. Our Enterprise and Custom Franchise plans include Multi-Tenant Super Admin management, centralized menu & tax controls, per-branch Z-Reports, and real-time cloud synchronization across unlimited outlets.",
+    a: "Yes. Our Enterprise and Custom Franchise plans include central multi-branch management, centralized menu & tax controls, per-branch Z-Reports, and real-time cloud synchronization across unlimited outlets.",
   },
 ] as const;

@@ -131,10 +131,10 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-slate-800 pt-8 text-xs text-slate-500 sm:flex-row">
+        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-slate-800 pb-4 pt-8 text-xs text-slate-500 sm:flex-row">
           <p>&copy; {new Date().getFullYear()} {siteConfig.name}. All rights reserved.</p>
-          <p>
-            Engineered with Next.js App Router &bull; Bilingual EN &amp; বাংলা Ready
+          <p className="pr-14 sm:pr-16">
+            Fast, reliable restaurant software &bull; Bilingual English &amp; বাংলা Ready
           </p>
         </div>
       </div>
