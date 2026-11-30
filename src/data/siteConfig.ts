@@ -1,3 +1,5 @@
+// TODO(placeholder): phone, email, WhatsApp and office addresses below are DEMO values.
+// Replace them with the real details - they update everywhere on the site automatically.
 export const siteConfig = {
   name: "RestoraPOS ERP",
   shortName: "RestoraPOS",

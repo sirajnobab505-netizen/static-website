@@ -1,3 +1,5 @@
+// TODO(placeholder): the prices in PRICING_TIERS (and the annual discount) are DEMO values.
+// Replace them with the real plans and prices when available.
 export interface CoreModule {
   slug: string;
   packageName: string;
