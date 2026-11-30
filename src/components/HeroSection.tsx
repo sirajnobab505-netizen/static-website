@@ -45,14 +45,25 @@ export function HeroSection() {
                 "linear-gradient(90deg, #ffffff 0%, rgba(255,255,255,0.96) 14%, rgba(255,255,255,0.42) 38%, rgba(255,255,255,0.18) 88%, rgba(255,255,255,0.85) 100%)",
             }}
           />
-          {/* Bright Sunlit White-Marble Countertop Foreground */}
-          <div
-            className="absolute inset-x-0 bottom-0 h-[108px]"
-            style={{
-              background:
-                "linear-gradient(180deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.86) 24%, rgba(248,250,252,0.97) 58%, #ffffff 100%)",
-            }}
-          />
+          {/* Realistic Glossy Carrara Marble Countertop Surface */}
+          <div className="absolute inset-x-0 bottom-0 h-[126px] border-t border-white/95 shadow-[0_-6px_22px_rgba(15,23,42,0.09)]">
+            <Image
+              src="/images/hero-marble-counter.jpg"
+              alt="Polished Carrara marble restaurant countertop"
+              fill
+              priority
+              sizes="65vw"
+              className="object-cover object-top"
+            />
+            {/* Glossy specular sheen + soft left/right white feather fade */}
+            <div
+              className="absolute inset-0"
+              style={{
+                background:
+                  "linear-gradient(90deg, #ffffff 0%, rgba(255,255,255,0.92) 10%, rgba(255,255,255,0) 26%, rgba(255,255,255,0) 90%, rgba(255,255,255,0.7) 100%)",
+              }}
+            />
+          </div>
         </div>
 
         {/* Signature Organic Emerald Green Corner Wave Accents (Top-Left & Bottom) */}
@@ -154,8 +165,33 @@ export function HeroSection() {
                   </span>
                 </div>
 
+                {/* Grounded Contact Shadows on Marble Counter */}
+                <div className="pointer-events-none absolute bottom-[36px] right-[18%] z-10 h-4 w-[36%] rounded-full bg-slate-900/25 blur-md" />
+                <div className="pointer-events-none absolute bottom-[22px] left-[8%] z-10 h-5 w-[50%] rounded-full bg-slate-900/30 blur-md" />
+                <div className="pointer-events-none absolute bottom-[12px] right-[5%] z-20 h-4 w-[26%] rounded-full bg-slate-900/35 blur-md" />
+
+                {/* Subtle Glossy Marble Reflection under POS & Handheld */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -bottom-[68px] left-[2%] z-10 h-[36%] w-[64%] -scale-y-100 opacity-[0.18] blur-[1px]"
+                  style={{
+                    WebkitMaskImage:
+                      "linear-gradient(to top, rgba(0,0,0,0.85) 0%, transparent 72%)",
+                    maskImage:
+                      "linear-gradient(to top, rgba(0,0,0,0.85) 0%, transparent 72%)",
+                  }}
+                >
+                  <Image
+                    src="/images/hero/pos-cutout.png"
+                    alt=""
+                    fill
+                    sizes="(max-width: 768px) 64vw, 430px"
+                    className="object-contain object-bottom"
+                  />
+                </div>
+
                 {/* Back-Right: 5-Station KDS Monitor Cutout */}
-                <div className="absolute bottom-[32px] right-[12%] z-10 h-[66%] w-[52%] drop-shadow-[0_18px_22px_rgba(15,23,42,0.22)]">
+                <div className="absolute bottom-[40px] right-[12%] z-10 h-[66%] w-[52%] drop-shadow-[0_14px_16px_rgba(15,23,42,0.22)]">
                   <Image
                     src="/images/hero/kds-cutout.png"
                     alt="RestoraPOS ERP 5-Station Kitchen Display System"
@@ -167,7 +203,7 @@ export function HeroSection() {
                 </div>
 
                 {/* Front-Center-Left: Countertop POS Terminal + Green Handheld Cutout */}
-                <div className="absolute bottom-[18px] left-[2%] z-20 h-[78%] w-[64%] drop-shadow-[0_22px_26px_rgba(15,23,42,0.26)]">
+                <div className="absolute bottom-[24px] left-[2%] z-20 h-[78%] w-[64%] drop-shadow-[0_16px_20px_rgba(15,23,42,0.26)]">
                   <Image
                     src="/images/hero/pos-cutout.png"
                     alt="RestoraPOS ERP Countertop POS Terminal and Handheld Waiter Device"
@@ -179,7 +215,7 @@ export function HeroSection() {
                 </div>
 
                 {/* Front-Right: Smart Card / QR EDC Payment Terminal Cutout */}
-                <div className="absolute bottom-[10px] right-[1%] z-30 h-[44%] w-[34%] drop-shadow-[0_16px_20px_rgba(15,23,42,0.28)]">
+                <div className="absolute bottom-[14px] right-[1%] z-30 h-[44%] w-[34%] drop-shadow-[0_14px_16px_rgba(15,23,42,0.3)]">
                   <Image
                     src="/images/hero/edc-cutout.png"
                     alt="RestoraPOS ERP Smart Card and QR Payment Terminal"
