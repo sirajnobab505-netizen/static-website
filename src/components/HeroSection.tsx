@@ -5,6 +5,7 @@ import Image from "next/image";
 import {
   ArrowRight,
   BarChart3,
+  Check,
   ConciergeBell,
   Settings,
   Users,
@@ -24,22 +25,30 @@ export function HeroSection() {
 
   return (
     <section className="relative overflow-hidden border-b border-slate-200/80 bg-white">
-      {/* Desktop / Tablet Side-by-Side Marble Counter + POS Hardware Scene (Cleanly Cropped, Zero Baked Text) */}
-      <div className="pointer-events-none absolute inset-y-0 right-0 hidden w-[55%] md:block">
+      {/* Razor-Sharp 1920px HD Warm Restaurant Backdrop on Right Side */}
+      <div className="pointer-events-none absolute inset-y-0 right-0 hidden w-[56%] md:block">
         <Image
-          src="/images/hero/pos-counter-scene.jpg"
-          alt="RestoraPOS ERP Touchscreen POS Terminal, Mobile App, Barcode Scanner and Thermal Receipt Printer on a Restaurant Counter"
+          src="/images/hero-restaurant-bg.jpg"
+          alt="Warm modern restaurant dining ambiance"
           fill
           priority
           sizes="56vw"
-          className="object-cover object-right"
+          className="object-cover object-center"
         />
-        {/* Subtle Left-Edge White Feather Blending Seamlessly Into the White Left Column */}
+        {/* Smooth Pure-White Left Feather Blending Into White Left Column */}
         <div
-          className="absolute inset-y-0 left-0 w-14"
+          className="absolute inset-0"
           style={{
             background:
-              "linear-gradient(90deg, #ffffff 0%, rgba(255,255,255,0.65) 45%, rgba(255,255,255,0) 100%)",
+              "linear-gradient(90deg, #ffffff 0%, rgba(255,255,255,0.92) 12%, rgba(255,255,255,0.28) 38%, rgba(15,23,42,0.12) 100%)",
+          }}
+        />
+        {/* Clean Bright Marble-Tone Countertop Horizon at Bottom */}
+        <div
+          className="absolute inset-x-0 bottom-0 h-28"
+          style={{
+            background:
+              "linear-gradient(180deg, rgba(255,255,255,0) 0%, rgba(248,250,252,0.88) 60%, #ffffff 100%)",
           }}
         />
       </div>
@@ -78,10 +87,10 @@ export function HeroSection() {
       </svg>
 
       {/* Hero Foreground Content */}
-      <div className="relative z-20 mx-auto max-w-7xl px-4 pb-12 pt-10 sm:px-6 sm:pb-14 sm:pt-12 lg:px-8 lg:pb-16 lg:pt-12">
-        <div className="grid items-center gap-6 md:grid-cols-12">
+      <div className="relative z-20 mx-auto max-w-7xl px-4 pb-12 pt-10 sm:px-6 sm:pb-14 sm:pt-12 lg:px-8 lg:pb-16 lg:pt-14">
+        <div className="grid items-center gap-8 md:grid-cols-12">
           {/* Left Crisp SEO Copy, Pill CTA & 4 Feature Pillars */}
-          <div className="md:col-span-6 lg:col-span-5">
+          <div className="md:col-span-6 lg:col-span-6">
             {/* Soft Green Pill Tagline */}
             <div className="inline-flex items-center gap-2 rounded-full bg-brand-100/90 px-3.5 py-1 text-xs font-bold text-brand-800">
               <Utensils className="h-3.5 w-3.5 text-brand-600" />
@@ -89,7 +98,7 @@ export function HeroSection() {
             </div>
 
             {/* Bold Two-Tone Display Headline */}
-            <h1 className="mt-4 font-display text-3xl font-extrabold uppercase leading-[1.06] tracking-tight sm:text-4xl lg:text-[2.65rem]">
+            <h1 className="mt-4 font-display text-3xl font-extrabold uppercase leading-[1.06] tracking-tight sm:text-4xl lg:text-[2.85rem]">
               <span className="block text-slate-950">RESTAURANT</span>
               <span className="mt-1 block text-brand-500">
                 MANAGEMENT SOFTWARE
@@ -97,13 +106,13 @@ export function HeroSection() {
             </h1>
 
             {/* Crisp Value Proposition */}
-            <p className="mt-3 max-w-md text-sm font-medium leading-relaxed text-slate-700 sm:text-[15px]">
+            <p className="mt-3.5 max-w-lg text-sm font-medium leading-relaxed text-slate-700 sm:text-base">
               Transform your restaurant business with{" "}
               <strong className="font-bold text-slate-900">RestoraPOS ERP</strong> — offline-first POS billing, 5-station KDS, NBR Mushak-6.3 VAT, bKash/Nagad verification, and recipe BOM inventory — all in one place.
             </p>
 
             {/* Iconic Green Pill CTA Button with White Arrow Circle */}
-            <div className="mt-5 flex flex-wrap items-center gap-4">
+            <div className="mt-6 flex flex-wrap items-center gap-4">
               <button
                 type="button"
                 onClick={() => openDemoModal("14-Day Free Demo")}
@@ -117,7 +126,7 @@ export function HeroSection() {
             </div>
 
             {/* 4 Circular Green-Tinted Feature Pillars with Hairline Dividers */}
-            <div className="mt-6 grid max-w-md grid-cols-2 gap-y-4 sm:grid-cols-4 sm:divide-x sm:divide-slate-200">
+            <div className="mt-7 grid max-w-lg grid-cols-2 gap-y-4 sm:grid-cols-4 sm:divide-x sm:divide-slate-200">
               {HERO_PILLARS.map(({ icon: Icon, line1, line2 }) => (
                 <div
                   key={line1}
@@ -135,17 +144,53 @@ export function HeroSection() {
             </div>
           </div>
 
-          {/* Mobile-Only Clean Hardware Preview Image */}
-          <div className="md:hidden">
-            <div className="relative h-64 w-full overflow-hidden rounded-2xl border border-slate-200 shadow-lg sm:h-72">
-              <Image
-                src="/images/hero/pos-counter-scene.jpg"
-                alt="RestoraPOS ERP POS Terminal, Smartphone App, Scanner and Printer"
-                fill
-                priority
-                sizes="100vw"
-                className="object-cover object-center"
-              />
+          {/* Right Razor-Sharp HD Transparent POS, KDS & EDC Hardware Cutouts */}
+          <div className="md:col-span-6 lg:col-span-6">
+            <div className="relative mx-auto h-[290px] w-full max-w-[580px] sm:h-[340px] lg:h-[380px]">
+              {/* Floating Verified Pill */}
+              <div className="absolute right-0 top-0 z-30 inline-flex items-center gap-1.5 rounded-full border border-white/80 bg-white/95 px-3 py-1 text-[11px] font-bold text-slate-800 shadow-lg backdrop-blur">
+                <span className="flex h-4 w-4 items-center justify-center rounded-full bg-brand-500 text-white">
+                  <Check className="h-2.5 w-2.5 stroke-[3]" />
+                </span>
+                <span>
+                  bKash &amp; Mushak-6.3 <strong className="text-brand-600">Ready</strong>
+                </span>
+              </div>
+
+              {/* Back-Right: Razor-Sharp KDS Monitor Cutout */}
+              <div className="absolute right-0 top-6 z-10 h-[62%] w-[56%] drop-shadow-[0_22px_28px_rgba(15,23,42,0.34)]">
+                <Image
+                  src="/images/hero/kds-cutout.png"
+                  alt="RestoraPOS ERP 5-Station Kitchen Display System"
+                  fill
+                  priority
+                  sizes="(max-width: 768px) 55vw, 330px"
+                  className="object-contain object-bottom"
+                />
+              </div>
+
+              {/* Front-Center-Left: Razor-Sharp Countertop POS + Handheld Cutout */}
+              <div className="absolute bottom-2 left-0 z-20 h-[78%] w-[70%] drop-shadow-[0_26px_34px_rgba(15,23,42,0.4)]">
+                <Image
+                  src="/images/hero/pos-cutout.png"
+                  alt="RestoraPOS ERP Countertop POS Terminal and Handheld Waiter Device"
+                  fill
+                  priority
+                  sizes="(max-width: 768px) 70vw, 410px"
+                  className="object-contain object-bottom"
+                />
+              </div>
+
+              {/* Front-Right: Razor-Sharp Smart Card / QR EDC Terminal Cutout */}
+              <div className="absolute bottom-1 right-1 z-30 h-[46%] w-[38%] drop-shadow-[0_18px_24px_rgba(15,23,42,0.38)]">
+                <Image
+                  src="/images/hero/edc-cutout.png"
+                  alt="RestoraPOS ERP Smart Card and QR Payment Terminal"
+                  fill
+                  sizes="(max-width: 768px) 38vw, 220px"
+                  className="object-contain object-bottom"
+                />
+              </div>
             </div>
           </div>
         </div>
