@@ -2,26 +2,25 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import {
-  ArrowRight,
+  Check,
   CheckCircle2,
   ChefHat,
   CreditCard,
   LayoutGrid,
-  PlayCircle,
+  Play,
   Receipt,
-  ShieldCheck,
-  WifiOff,
-  Zap,
 } from "lucide-react";
 import { useDemoModal } from "./DemoModalContext";
 
-const ROTATING_PHRASES = [
-  "Offline-First POS Billing",
+const TYPEWRITER_PHRASES = [
+  "Restaurant POS Billing",
+  "Offline-First Flutter POS",
   "5-Station Kitchen KDS",
   "NBR Mushak-6.3 VAT ERP",
   "Recipe BOM & Inventory",
-  "QR & Delivery Sync",
+  "QR & Online Ordering",
 ];
 
 type PreviewTab = "pos" | "floor" | "kds" | "receipt";
@@ -29,330 +28,302 @@ type PreviewTab = "pos" | "floor" | "kds" | "receipt";
 export function HeroSection() {
   const { openDemoModal } = useDemoModal();
   const [phraseIdx, setPhraseIdx] = useState(0);
+  const [charCount, setCharCount] = useState(TYPEWRITER_PHRASES[0].length);
+  const [isDeleting, setIsDeleting] = useState(false);
   const [activeTab, setActiveTab] = useState<PreviewTab>("pos");
 
+  // Smooth typewriter effect matching the reference hero
   useEffect(() => {
-    const timer = setInterval(() => {
-      setPhraseIdx((prev) => (prev + 1) % ROTATING_PHRASES.length);
-    }, 2800);
-    return () => clearInterval(timer);
-  }, []);
+    const currentPhrase = TYPEWRITER_PHRASES[phraseIdx];
+    let timeout: ReturnType<typeof setTimeout>;
+
+    if (!isDeleting && charCount < currentPhrase.length) {
+      timeout = setTimeout(() => setCharCount((c) => c + 1), 65);
+    } else if (!isDeleting && charCount === currentPhrase.length) {
+      timeout = setTimeout(() => setIsDeleting(true), 1900);
+    } else if (isDeleting && charCount > 0) {
+      timeout = setTimeout(() => setCharCount((c) => c - 1), 35);
+    } else {
+      setIsDeleting(false);
+      setPhraseIdx((i) => (i + 1) % TYPEWRITER_PHRASES.length);
+    }
+
+    return () => clearTimeout(timeout);
+  }, [charCount, isDeleting, phraseIdx]);
+
+  const typedText = TYPEWRITER_PHRASES[phraseIdx].slice(0, charCount);
 
   return (
-    <section className="relative overflow-hidden bg-mint-wash pb-20 pt-12 sm:pt-16 lg:pb-24 lg:pt-20">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid items-center gap-12 lg:grid-cols-12">
-          {/* Left Copy Column */}
-          <div className="lg:col-span-6">
-            <div className="inline-flex items-center gap-2 rounded-full border border-brand-200 bg-white/90 px-3.5 py-1.5 text-xs font-semibold text-brand-700 shadow-sm">
-              <span className="h-2 w-2 rounded-full bg-brand-500" />
-              Next.js Web POS &bull; Flutter Offline App &bull; Go Real-Time KDS
+    <section className="relative overflow-hidden bg-mint-wash pb-16 pt-12 sm:pt-16 lg:pb-20 lg:pt-20">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        {/* Centered Hero Headline + Typewriter */}
+        <div className="mx-auto max-w-4xl text-center">
+          <h1 className="text-3xl font-extrabold leading-tight tracking-tight text-slate-900 sm:text-5xl lg:text-[3.35rem]">
+            RestoraPOS ERP Versatile and Secure
+            <span className="mt-2 block min-h-[1.25em] text-brand-500">
+              {typedText}
+              <span className="typewriter-cursor" aria-hidden="true" />
+            </span>
+          </h1>
+
+          <p className="mx-auto mt-5 max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-base lg:text-[17px]">
+            Run your restaurant with complete offline-first POS billing, 5-station KDS, recipe BOM inventory, NBR Mushak-6.3 VAT receipts, bKash/Nagad/SSLCommerz verification, Foodpanda &amp; Pathao tracking, and bilingual English &amp; বাংলা support.
+          </p>
+
+          {/* Centered Dual Pill CTAs (Watch/Explore + Get Free Demo) */}
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
+            <Link
+              href="/features"
+              className="inline-flex items-center gap-2.5 rounded-full bg-brand-100 px-6 py-3 text-sm font-bold text-brand-700 transition hover:bg-brand-200/80"
+            >
+              <span className="flex h-6 w-6 items-center justify-center rounded-full bg-brand-500 text-white">
+                <Play className="ml-0.5 h-3 w-3 fill-current" />
+              </span>
+              Explore Features
+            </Link>
+
+            <button
+              type="button"
+              onClick={() => openDemoModal("14-Day Free Demo")}
+              className="inline-flex items-center justify-center rounded-full bg-brand-500 px-7 py-3 text-sm font-bold text-white shadow-glow transition hover:bg-brand-600"
+            >
+              Get Free Demo
+            </button>
+          </div>
+        </div>
+
+        {/* Centered Full-Width White Showcase Card with Floating KPI Cards + Interactive POS */}
+        <div className="relative mx-auto mt-12 max-w-5xl rounded-3xl border border-emerald-100/80 bg-white p-5 shadow-[0_24px_70px_-20px_rgba(15,23,42,0.12)] sm:p-8">
+          {/* Top Mode Switcher Strip */}
+          <div className="mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
+            <div className="flex items-center gap-2 text-xs font-bold text-slate-700">
+              <span className="h-2.5 w-2.5 rounded-full bg-brand-500" />
+              Live RestoraPOS ERP Preview &bull; Grand Feast Banani
             </div>
-
-            <h1 className="mt-5 text-4xl font-extrabold leading-[1.12] text-slate-900 sm:text-5xl lg:text-[3.25rem]">
-              Complete Restaurant Automation with{" "}
-              <span className="block text-brand-500">{ROTATING_PHRASES[phraseIdx]}</span>
-            </h1>
-
-            <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-600 sm:text-lg">
-              Run Dine-in, Takeaway, Delivery, and Cloud Kitchens from one lightning-fast ERP. Built with{" "}
-              <strong className="font-semibold text-slate-800">100% offline-first billing</strong>,{" "}
-              <strong className="font-semibold text-slate-800">NBR Mushak-6.3 VAT</strong>,{" "}
-              <strong className="font-semibold text-slate-800">bKash/Nagad/SSLCommerz</strong> verification,{" "}
-              <strong className="font-semibold text-slate-800">Foodpanda &amp; Pathao</strong> commission tracking, and bilingual{" "}
-              <strong className="font-semibold text-slate-800">English &amp; বাংলা</strong> support.
-            </p>
-
-            {/* Primary Pill CTAs */}
-            <div className="mt-8 flex flex-wrap items-center gap-3.5">
-              <button
-                type="button"
-                onClick={() => openDemoModal("14-Day Free Trial")}
-                className="inline-flex items-center gap-2 rounded-full bg-brand-500 px-7 py-3.5 text-sm font-bold text-white shadow-glow transition hover:bg-brand-600"
-              >
-                Start 14-Day Free Trial
-                <ArrowRight className="h-4 w-4" />
-              </button>
-              <Link
-                href="/features"
-                className="inline-flex items-center gap-2 rounded-full border border-brand-200 bg-white px-6 py-3.5 text-sm font-bold text-slate-800 shadow-sm transition hover:border-brand-400 hover:text-brand-700"
-              >
-                <PlayCircle className="h-4.5 w-4.5 text-brand-500" />
-                Explore All Features
-              </Link>
-            </div>
-
-            {/* Trust Micro-Badges */}
-            <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3">
-              {[
-                { icon: WifiOff, text: "Works 100% Offline" },
-                { icon: ShieldCheck, text: "NBR Mushak-6.3 Ready" },
-                { icon: Zap, text: "< 80ms WebSocket KDS" },
-              ].map(({ icon: Icon, text }) => (
-                <div
-                  key={text}
-                  className="flex items-center gap-2 rounded-xl border border-slate-200/80 bg-white/80 px-3 py-2 text-xs font-semibold text-slate-700"
+            <div className="flex flex-wrap items-center gap-1 rounded-full bg-slate-100 p-1 text-xs font-bold">
+              {(
+                [
+                  { id: "pos", label: "POS Terminal", icon: CreditCard },
+                  { id: "floor", label: "Floor Plan", icon: LayoutGrid },
+                  { id: "kds", label: "Kitchen KDS", icon: ChefHat },
+                  { id: "receipt", label: "Mushak-6.3", icon: Receipt },
+                ] as const
+              ).map(({ id, label, icon: Icon }) => (
+                <button
+                  key={id}
+                  type="button"
+                  onClick={() => setActiveTab(id)}
+                  className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 transition ${
+                    activeTab === id
+                      ? "bg-brand-500 text-white shadow-sm"
+                      : "text-slate-600 hover:text-slate-900"
+                  }`}
                 >
-                  <Icon className="h-4 w-4 shrink-0 text-brand-500" />
-                  <span>{text}</span>
-                </div>
+                  <Icon className="h-3.5 w-3.5" />
+                  {label}
+                </button>
               ))}
             </div>
           </div>
 
-          {/* Right Interactive Live RestoraPOS ERP Terminal Mockup */}
-          <div className="lg:col-span-6">
-            <div className="relative">
-              {/* Main App Window */}
-              <div className="overflow-hidden rounded-2xl border border-slate-200 bg-slate-950 text-white shadow-2xl">
-                {/* Window Chrome + Interactive Mode Switcher */}
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 bg-slate-900 px-4 py-3">
-                  <div className="flex items-center gap-2">
-                    <span className="h-2.5 w-2.5 rounded-full bg-rose-400" />
-                    <span className="h-2.5 w-2.5 rounded-full bg-amber-400" />
-                    <span className="h-2.5 w-2.5 rounded-full bg-brand-400" />
-                    <span className="ml-2 text-xs font-semibold text-slate-300">
-                      Grand Feast Banani &bull; Live POS
-                    </span>
-                  </div>
-                  <div className="flex items-center gap-1 rounded-lg bg-slate-800 p-1 text-[11px] font-semibold">
-                    {(
-                      [
-                        { id: "pos", label: "POS", icon: CreditCard },
-                        { id: "floor", label: "Floor", icon: LayoutGrid },
-                        { id: "kds", label: "KDS", icon: ChefHat },
-                        { id: "receipt", label: "Mushak-6.3", icon: Receipt },
-                      ] as const
-                    ).map(({ id, label, icon: Icon }) => (
-                      <button
-                        key={id}
-                        type="button"
-                        onClick={() => setActiveTab(id)}
-                        className={`inline-flex items-center gap-1 rounded-md px-2.5 py-1 transition ${
-                          activeTab === id
-                            ? "bg-brand-500 text-white"
-                            : "text-slate-400 hover:text-white"
-                        }`}
-                      >
-                        <Icon className="h-3 w-3" />
-                        {label}
-                      </button>
-                    ))}
-                  </div>
+          {/* 3-Column Composition: Left Floating KPIs | Center Visual Screen | Right Floating KPIs */}
+          <div className="grid items-center gap-5 lg:grid-cols-12">
+            {/* Left Floating KPI Cards */}
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:col-span-3 lg:grid-cols-1 lg:gap-4">
+              {/* Stock in Hand */}
+              <div className="flex items-center justify-between rounded-2xl border border-slate-100 bg-white p-3.5 shadow-soft">
+                <div>
+                  <div className="text-[11px] font-medium text-slate-500">Stock in Hand</div>
+                  <div className="text-sm font-extrabold text-brand-600">228 Items</div>
+                  <div className="text-[10px] text-slate-400">BOM Auto-Sync</div>
                 </div>
-
-                {/* Interactive Screen Body */}
-                <div className="p-4 sm:p-5">
-                  {activeTab === "pos" && (
-                    <div className="grid gap-4 sm:grid-cols-12">
-                      <div className="space-y-2.5 sm:col-span-7">
-                        <div className="flex items-center justify-between text-xs text-slate-400">
-                          <span className="font-semibold text-white">Menu Quick Grid</span>
-                          <span className="rounded bg-brand-500/20 px-2 py-0.5 text-[10px] font-bold text-brand-300">
-                            EN / বাংলা
-                          </span>
-                        </div>
-                        <div className="grid grid-cols-2 gap-2">
-                          {[
-                            { name: "Royal Mutton Kacchi", price: "৳480", tag: "HALAL • Star" },
-                            { name: "Beef Tehari Special", price: "৳340", tag: "Main Kitchen" },
-                            { name: "Naga BBQ Wings", price: "৳390", tag: "Grill • Extra Hot" },
-                            { name: "Borhani Pitcher", price: "৳220", tag: "Bar Station" },
-                          ].map((item) => (
-                            <div
-                              key={item.name}
-                              className="rounded-xl border border-slate-800 bg-slate-900/90 p-2.5"
-                            >
-                              <div className="text-xs font-bold text-white">{item.name}</div>
-                              <div className="mt-1 flex items-center justify-between">
-                                <span className="text-[10px] text-slate-400">{item.tag}</span>
-                                <span className="text-xs font-extrabold text-brand-400">
-                                  {item.price}
-                                </span>
-                              </div>
-                            </div>
-                          ))}
-                        </div>
-                        <div className="flex items-center justify-between rounded-xl border border-brand-500/30 bg-brand-500/10 px-3 py-2 text-[11px]">
-                          <span className="font-semibold text-brand-300">
-                            Drift/SQLite Offline Sync Active
-                          </span>
-                          <span className="text-brand-200">0 pending</span>
-                        </div>
-                      </div>
-
-                      <div className="flex flex-col justify-between rounded-xl border border-slate-800 bg-slate-900 p-3.5 sm:col-span-5">
-                        <div>
-                          <div className="flex items-center justify-between border-b border-slate-800 pb-2 text-xs">
-                            <span className="font-bold text-white">Table T-04</span>
-                            <span className="rounded bg-amber-500/20 px-1.5 py-0.5 text-[10px] font-bold text-amber-300">
-                              Dine-In
-                            </span>
-                          </div>
-                          <div className="mt-2.5 space-y-2 text-xs">
-                            <div className="flex justify-between">
-                              <span className="text-slate-300">2× Mutton Kacchi</span>
-                              <span className="font-semibold">৳960</span>
-                            </div>
-                            <div className="flex justify-between">
-                              <span className="text-slate-300">1× Naga BBQ Wings</span>
-                              <span className="font-semibold">৳390</span>
-                            </div>
-                            <div className="flex justify-between text-[11px] text-slate-400">
-                              <span>NBR VAT (5%)</span>
-                              <span>৳67.50</span>
-                            </div>
-                          </div>
-                        </div>
-
-                        <div className="mt-4 border-t border-slate-800 pt-2.5">
-                          <div className="flex items-center justify-between text-sm font-extrabold">
-                            <span>Total</span>
-                            <span className="text-brand-400">৳1,417.50</span>
-                          </div>
-                          <div className="mt-2.5 grid grid-cols-2 gap-1.5 text-[10px] font-bold">
-                            <span className="rounded-lg bg-pink-600/90 py-1.5 text-center text-white">
-                              bKash Verified
-                            </span>
-                            <span className="rounded-lg bg-brand-500 py-1.5 text-center text-white">
-                              Print &amp; KOT
-                            </span>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  )}
-
-                  {activeTab === "floor" && (
-                    <div className="space-y-3">
-                      <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-                        <span className="font-bold text-white">Banani Flagship — Floor Zones</span>
-                        <div className="flex gap-2 text-[10px]">
-                          <span className="text-brand-400">● Vacant</span>
-                          <span className="text-amber-400">● Occupied</span>
-                          <span className="text-sky-400">● Billing</span>
-                          <span className="text-violet-400">● Reserved</span>
-                        </div>
-                      </div>
-                      <div className="grid grid-cols-3 gap-2.5">
-                        {[
-                          { id: "T-01", seats: "4 Seats", status: "Occupied", total: "৳2,150", cls: "border-amber-500/40 bg-amber-500/10 text-amber-300" },
-                          { id: "T-02", seats: "2 Seats", status: "Vacant", total: "Ready", cls: "border-brand-500/40 bg-brand-500/10 text-brand-300" },
-                          { id: "T-03", seats: "6 Seats", status: "Reserved", total: "8:00 PM", cls: "border-violet-500/40 bg-violet-500/10 text-violet-300" },
-                          { id: "T-04", seats: "4 Seats", status: "Billing", total: "৳1,418", cls: "border-sky-500/40 bg-sky-500/10 text-sky-300" },
-                          { id: "VIP-1", seats: "10 Seats", status: "Occupied", total: "৳8,940", cls: "border-amber-500/40 bg-amber-500/10 text-amber-300" },
-                          { id: "T-06", seats: "4 Seats", status: "Vacant", total: "Ready", cls: "border-brand-500/40 bg-brand-500/10 text-brand-300" },
-                        ].map((t) => (
-                          <div key={t.id} className={`rounded-xl border p-3 ${t.cls}`}>
-                            <div className="flex items-center justify-between text-xs font-extrabold">
-                              <span>{t.id}</span>
-                              <span className="text-[10px] opacity-80">{t.seats}</span>
-                            </div>
-                            <div className="mt-2 text-[11px] font-semibold">{t.status}</div>
-                            <div className="text-xs font-bold text-white">{t.total}</div>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                  )}
-
-                  {activeTab === "kds" && (
-                    <div className="space-y-3">
-                      <div className="flex items-center justify-between text-xs">
-                        <span className="font-bold text-white">Live Kitchen Display (Go WebSocket)</span>
-                        <span className="rounded bg-brand-500/20 px-2 py-0.5 text-[10px] font-bold text-brand-300">
-                          5 Stations Online
-                        </span>
-                      </div>
-                      <div className="grid gap-2.5 sm:grid-cols-2">
-                        <div className="rounded-xl border border-amber-500/40 bg-slate-900 p-3">
-                          <div className="flex items-center justify-between text-xs">
-                            <span className="font-bold text-amber-300">MAIN KITCHEN &bull; #KOT-108</span>
-                            <span className="text-[11px] text-slate-400">04:12</span>
-                          </div>
-                          <ul className="mt-2 space-y-1 text-xs text-slate-200">
-                            <li>2× Royal Mutton Kacchi Biryani</li>
-                            <li className="text-[11px] text-amber-300">Note: কম ঝাল, এক্সট্রা আলু</li>
-                          </ul>
-                          <div className="mt-3 rounded-lg bg-brand-500 py-1.5 text-center text-[11px] font-bold text-white">
-                            Tap to Bump Ready
-                          </div>
-                        </div>
-                        <div className="rounded-xl border border-rose-500/40 bg-slate-900 p-3">
-                          <div className="flex items-center justify-between text-xs">
-                            <span className="font-bold text-rose-300">GRILL STATION &bull; #KOT-109</span>
-                            <span className="text-[11px] text-slate-400">02:45</span>
-                          </div>
-                          <ul className="mt-2 space-y-1 text-xs text-slate-200">
-                            <li>1× Naga BBQ Wings (Extra Hot)</li>
-                            <li>2× Reshmi Kebab Platter</li>
-                          </ul>
-                          <div className="mt-3 rounded-lg bg-slate-800 py-1.5 text-center text-[11px] font-bold text-slate-200">
-                            Preparing...
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  )}
-
-                  {activeTab === "receipt" && (
-                    <div className="mx-auto max-w-xs rounded-xl bg-white p-4 font-mono text-[11px] text-slate-800 shadow-inner">
-                      <div className="text-center font-bold">
-                        <div>GRAND FEAST FINE DINING</div>
-                        <div className="text-[10px] font-normal text-slate-500">
-                          Banani, Dhaka-1213 &bull; BIN: 001928374-0101
-                        </div>
-                        <div className="mt-1 inline-block rounded bg-slate-900 px-2 py-0.5 text-[9px] text-white">
-                          NBR MUSHAK-6.3 TAX INVOICE
-                        </div>
-                      </div>
-                      <div className="my-2.5 border-y border-dashed border-slate-300 py-2">
-                        <div className="flex justify-between">
-                          <span>2× Mutton Kacchi</span>
-                          <span>৳960.00</span>
-                        </div>
-                        <div className="flex justify-between">
-                          <span>1× Naga BBQ Wings</span>
-                          <span>৳390.00</span>
-                        </div>
-                        <div className="flex justify-between text-slate-500">
-                          <span>VAT (5% Mushak)</span>
-                          <span>৳67.50</span>
-                        </div>
-                      </div>
-                      <div className="flex justify-between text-xs font-bold">
-                        <span>NET PAYABLE</span>
-                        <span>৳1,417.50</span>
-                      </div>
-                      <div className="mt-2 text-center text-[10px] text-brand-700">
-                        Paid via bKash (TrxID: BK89A2F1) &bull; Wi-Fi QR Included
-                      </div>
-                    </div>
-                  )}
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-[3px] border-brand-500 text-[10px] font-extrabold text-brand-700">
+                  65%
                 </div>
               </div>
 
-              {/* Floating KPI Strip below Terminal */}
-              <div className="mt-4 grid grid-cols-3 gap-3">
-                {[
-                  { label: "Today's Net Sales", value: "৳1,42,850", sub: "+18% vs yesterday" },
-                  { label: "Active Tables", value: "14 / 18", sub: "3 Floor Zones" },
-                  { label: "Delivery Net", value: "৳38,400", sub: "After App Fees" },
-                ].map((kpi) => (
-                  <div
-                    key={kpi.label}
-                    className="rounded-xl border border-slate-200/90 bg-white p-3 shadow-soft"
-                  >
-                    <div className="text-[11px] font-medium text-slate-500">{kpi.label}</div>
-                    <div className="mt-0.5 font-display text-base font-extrabold text-slate-900 sm:text-lg">
-                      {kpi.value}
+              {/* Payment Done */}
+              <div className="flex items-center justify-between rounded-2xl border border-slate-100 bg-white p-3.5 shadow-soft">
+                <div>
+                  <div className="text-[11px] font-medium text-slate-500">Payment Done</div>
+                  <div className="text-base font-extrabold text-brand-600">৳1,417.50</div>
+                  <div className="text-[10px] font-semibold text-pink-600">bKash Verified</div>
+                </div>
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand-500 text-white shadow-sm">
+                  <Check className="h-5 w-5 stroke-[2.5]" />
+                </span>
+              </div>
+
+              {/* Total Transactions */}
+              <div className="col-span-2 flex items-center gap-3 rounded-2xl border border-slate-100 bg-white p-3.5 shadow-soft sm:col-span-1">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-2 border-brand-500 text-brand-600">
+                  <CheckCircle2 className="h-5 w-5" />
+                </span>
+                <div>
+                  <div className="text-[11px] font-medium text-slate-500">Total Transactions</div>
+                  <div className="text-base font-extrabold text-brand-600">৳1,42,850</div>
+                </div>
+              </div>
+            </div>
+
+            {/* Centerpiece Live Screen / Hardware Showcase */}
+            <div className="lg:col-span-6">
+              {activeTab === "pos" && (
+                <div className="overflow-hidden rounded-2xl border border-slate-200 bg-slate-950 text-white shadow-xl">
+                  <div className="relative h-44 w-full bg-white sm:h-52">
+                    <Image
+                      src="/images/showcase/cloud-pos-billing.jpg"
+                      alt="RestoraPOS ERP Touchscreen POS Terminal and Handheld Device"
+                      fill
+                      priority
+                      sizes="(max-width: 1024px) 100vw, 520px"
+                      className="object-contain p-3"
+                    />
+                  </div>
+                  <div className="grid grid-cols-3 divide-x divide-slate-800 border-t border-slate-800 bg-slate-900 px-3 py-3 text-center">
+                    <div>
+                      <div className="text-[10px] text-slate-400">Active Table</div>
+                      <div className="text-xs font-extrabold text-white">T-04 (Dine-In)</div>
                     </div>
-                    <div className="mt-0.5 flex items-center gap-1 text-[10px] font-semibold text-brand-600">
-                      <CheckCircle2 className="h-3 w-3" />
-                      {kpi.sub}
+                    <div>
+                      <div className="text-[10px] text-slate-400">Offline Sync</div>
+                      <div className="text-xs font-extrabold text-brand-400">Drift SQLite OK</div>
+                    </div>
+                    <div>
+                      <div className="text-[10px] text-slate-400">Language</div>
+                      <div className="text-xs font-extrabold text-white">EN / বাংলা</div>
                     </div>
                   </div>
-                ))}
+                </div>
+              )}
+
+              {activeTab === "floor" && (
+                <div className="rounded-2xl border border-slate-200 bg-slate-950 p-4 text-white shadow-xl">
+                  <div className="mb-3 flex items-center justify-between text-xs">
+                    <span className="font-bold">Visual Floor Zones</span>
+                    <div className="flex gap-2 text-[10px]">
+                      <span className="text-brand-400">● Vacant</span>
+                      <span className="text-amber-400">● Occupied</span>
+                      <span className="text-sky-400">● Billing</span>
+                    </div>
+                  </div>
+                  <div className="grid grid-cols-3 gap-2.5">
+                    {[
+                      { id: "T-01", status: "Occupied", amt: "৳2,150", cls: "border-amber-500/40 bg-amber-500/10 text-amber-300" },
+                      { id: "T-02", status: "Vacant", amt: "Ready", cls: "border-brand-500/40 bg-brand-500/10 text-brand-300" },
+                      { id: "T-03", status: "Reserved", amt: "8:00 PM", cls: "border-violet-500/40 bg-violet-500/10 text-violet-300" },
+                      { id: "T-04", status: "Billing", amt: "৳1,418", cls: "border-sky-500/40 bg-sky-500/10 text-sky-300" },
+                      { id: "VIP-1", status: "Occupied", amt: "৳8,940", cls: "border-amber-500/40 bg-amber-500/10 text-amber-300" },
+                      { id: "T-06", status: "Vacant", amt: "Ready", cls: "border-brand-500/40 bg-brand-500/10 text-brand-300" },
+                    ].map((t) => (
+                      <div key={t.id} className={`rounded-xl border p-2.5 ${t.cls}`}>
+                        <div className="text-xs font-extrabold">{t.id}</div>
+                        <div className="mt-1 text-[10px] opacity-85">{t.status}</div>
+                        <div className="text-xs font-bold text-white">{t.amt}</div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {activeTab === "kds" && (
+                <div className="overflow-hidden rounded-2xl border border-slate-200 bg-slate-950 text-white shadow-xl">
+                  <div className="relative h-44 w-full bg-white sm:h-52">
+                    <Image
+                      src="/images/showcase/kds-system.jpg"
+                      alt="RestoraPOS ERP 5-Station Kitchen Display System"
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 520px"
+                      className="object-contain p-3"
+                    />
+                  </div>
+                  <div className="flex items-center justify-between border-t border-slate-800 bg-slate-900 px-4 py-2.5 text-xs">
+                    <span className="font-bold text-brand-400">
+                      Main Kitchen &bull; Grill &bull; Bar &bull; Dessert &bull; Fry
+                    </span>
+                    <span className="text-[11px] text-slate-400">&lt; 80ms WebSocket</span>
+                  </div>
+                </div>
+              )}
+
+              {activeTab === "receipt" && (
+                <div className="mx-auto max-w-xs rounded-2xl border border-slate-200 bg-slate-50 p-4 font-mono text-[11px] text-slate-800 shadow-inner">
+                  <div className="text-center font-bold">
+                    <div>GRAND FEAST FINE DINING</div>
+                    <div className="text-[10px] font-normal text-slate-500">
+                      Banani, Dhaka-1213 &bull; BIN: 001928374-0101
+                    </div>
+                    <div className="mt-1 inline-block rounded bg-slate-900 px-2 py-0.5 text-[9px] text-white">
+                      NBR MUSHAK-6.3 TAX INVOICE
+                    </div>
+                  </div>
+                  <div className="my-2.5 border-y border-dashed border-slate-300 py-2">
+                    <div className="flex justify-between">
+                      <span>2× Royal Mutton Kacchi</span>
+                      <span>৳960.00</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span>1× Naga BBQ Wings</span>
+                      <span>৳390.00</span>
+                    </div>
+                    <div className="flex justify-between text-slate-500">
+                      <span>VAT (5% Mushak)</span>
+                      <span>৳67.50</span>
+                    </div>
+                  </div>
+                  <div className="flex justify-between text-xs font-bold">
+                    <span>NET PAYABLE</span>
+                    <span className="text-brand-700">৳1,417.50</span>
+                  </div>
+                  <div className="mt-2 text-center text-[10px] text-brand-700">
+                    Paid via bKash &bull; Wi-Fi &amp; Review QR Included
+                  </div>
+                </div>
+              )}
+            </div>
+
+            {/* Right Floating KPI Cards */}
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:col-span-3 lg:grid-cols-1 lg:gap-4">
+              {/* Today Order with Green Spark Bars */}
+              <div className="flex items-center justify-between rounded-2xl border border-slate-100 bg-white p-3.5 shadow-soft">
+                <div>
+                  <div className="text-[11px] font-medium text-slate-500">Today Order</div>
+                  <div className="text-xl font-extrabold text-brand-600">48</div>
+                  <div className="text-[10px] text-slate-400">Dine-in + QR</div>
+                </div>
+                <div className="flex items-end gap-1 h-10">
+                  {[40, 55, 48, 70, 85, 100].map((h, i) => (
+                    <span
+                      key={i}
+                      style={{ height: `${h}%` }}
+                      className="w-1.5 rounded-full bg-brand-400/80"
+                    />
+                  ))}
+                </div>
+              </div>
+
+              {/* Weekly Orders */}
+              <div className="flex items-center justify-between rounded-2xl border border-slate-100 bg-white p-3.5 shadow-soft">
+                <div>
+                  <div className="text-[11px] font-medium text-slate-500">Total Order in Week</div>
+                  <div className="text-base font-extrabold text-brand-600">318</div>
+                  <div className="text-[10px] text-slate-400">Last Week: 274</div>
+                </div>
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-[3px] border-brand-500 text-[10px] font-extrabold text-brand-700">
+                  82%
+                </div>
+              </div>
+
+              {/* Today Sale Amount */}
+              <div className="col-span-2 flex items-center gap-3 rounded-2xl border border-slate-100 bg-white p-3.5 shadow-soft sm:col-span-1">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border-[3px] border-brand-500 text-xs font-extrabold text-slate-800">
+                  70%
+                </div>
+                <div>
+                  <div className="text-[11px] font-medium text-slate-500">Today Sale Amount</div>
+                  <div className="text-base font-extrabold text-brand-600">৳64,200</div>
+                  <div className="text-[10px] text-slate-400">Yesterday: ৳54,800</div>
+                </div>
               </div>
             </div>
           </div>
