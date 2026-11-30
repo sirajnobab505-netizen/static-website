@@ -6,12 +6,8 @@ import Image from "next/image";
 import {
   ArrowRight,
   Check,
-  ChefHat,
-  CreditCard,
   Play,
-  Receipt,
   ShieldCheck,
-  Smartphone,
   WifiOff,
   Zap,
 } from "lucide-react";
@@ -25,14 +21,11 @@ const TYPEWRITER_PHRASES = [
   "DELIVERY PROFIT",
 ];
 
-type PreviewTab = "pos" | "kds" | "payment" | "receipt";
-
 export function HeroSection() {
   const { openDemoModal } = useDemoModal();
   const [phraseIdx, setPhraseIdx] = useState(0);
   const [charCount, setCharCount] = useState(TYPEWRITER_PHRASES[0].length);
   const [isDeleting, setIsDeleting] = useState(false);
-  const [activeTab, setActiveTab] = useState<PreviewTab>("pos");
 
   useEffect(() => {
     const currentPhrase = TYPEWRITER_PHRASES[phraseIdx];
@@ -64,26 +57,34 @@ export function HeroSection() {
           fill
           priority
           sizes="100vw"
-          className="object-cover object-right opacity-90"
+          className="object-cover object-right opacity-95"
         />
-        {/* Smooth Left-to-Right White Fade (Matches High-Contrast Split Banner) */}
+        {/* Smooth Left-to-Right White Fade */}
         <div
           className="absolute inset-0"
           style={{
             background:
-              "linear-gradient(95deg, #ffffff 0%, #ffffff 42%, rgba(255,255,255,0.92) 56%, rgba(255,255,255,0.35) 75%, rgba(15,23,42,0.22) 100%)",
+              "linear-gradient(96deg, #ffffff 0%, #ffffff 40%, rgba(255,255,255,0.93) 53%, rgba(255,255,255,0.28) 73%, rgba(15,23,42,0.18) 100%)",
+          }}
+        />
+        {/* Soft Bottom Counter Horizon Gradient on Right */}
+        <div
+          className="absolute inset-x-0 bottom-0 h-28"
+          style={{
+            background:
+              "linear-gradient(180deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.88) 72%, #ffffff 100%)",
           }}
         />
         {/* Mobile readability scrim */}
-        <div className="absolute inset-0 bg-white/75 lg:hidden" />
+        <div className="absolute inset-0 bg-white/80 lg:hidden" />
       </div>
 
       {/* Hero Foreground Content */}
-      <div className="relative mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
+      <div className="relative mx-auto max-w-7xl px-4 pb-10 pt-14 sm:px-6 sm:pt-18 lg:px-8 lg:pb-12 lg:pt-20">
         <div className="grid items-center gap-10 lg:grid-cols-12">
           {/* Left Typography & CTAs */}
-          <div className="lg:col-span-6">
-            <div className="inline-flex items-center gap-2 rounded-full border border-brand-200 bg-brand-50/90 px-3.5 py-1.5 text-xs font-bold text-brand-700 shadow-sm">
+          <div className="lg:col-span-6 lg:pb-10">
+            <div className="inline-flex items-center gap-2 rounded-full border border-brand-200 bg-brand-50/95 px-3.5 py-1.5 text-xs font-bold text-brand-700 shadow-sm">
               <span className="h-2 w-2 rounded-full bg-brand-500" />
               RestoraPOS ERP &bull; Offline-First Cloud Restaurant Suite
             </div>
@@ -143,146 +144,58 @@ export function HeroSection() {
             </div>
           </div>
 
-          {/* Right Hardware & Live POS Showcase Over Warm Restaurant Backdrop */}
-          <div className="lg:col-span-6">
-            <div className="relative mx-auto max-w-xl">
-              {/* Floating Top-Left Live Payment Pill */}
-              <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-                <div className="inline-flex items-center gap-2 rounded-full border border-white/60 bg-white/95 px-3.5 py-1.5 text-xs font-bold text-slate-800 shadow-lg backdrop-blur">
-                  <span className="flex h-5 w-5 items-center justify-center rounded-full bg-brand-500 text-white">
-                    <Check className="h-3 w-3 stroke-[3]" />
-                  </span>
-                  <span>
-                    bKash Verified <strong className="text-brand-600">৳1,417.50</strong>
-                  </span>
-                </div>
-
-                <div className="inline-flex items-center gap-2 rounded-full border border-white/60 bg-slate-950/90 px-3.5 py-1.5 text-xs font-bold text-white shadow-lg backdrop-blur">
-                  <span className="h-2 w-2 rounded-full bg-brand-400" />
-                  Today Sales: <span className="text-brand-400">৳64,200</span>
-                </div>
+          {/* Right Seamless Transparent POS Hardware Composition (No White Box!) */}
+          <div className="relative lg:col-span-6">
+            <div className="relative mx-auto h-[320px] w-full max-w-[600px] sm:h-[390px] lg:h-[430px]">
+              {/* Subtle Floating Glass Badge Top-Right */}
+              <div className="absolute right-0 top-2 z-30 inline-flex items-center gap-2 rounded-full border border-white/70 bg-white/90 px-3.5 py-1.5 text-xs font-bold text-slate-800 shadow-lg backdrop-blur-md">
+                <span className="flex h-5 w-5 items-center justify-center rounded-full bg-brand-500 text-white">
+                  <Check className="h-3 w-3 stroke-[3]" />
+                </span>
+                <span>
+                  bKash &amp; Nagad <strong className="text-brand-600">Verified</strong>
+                </span>
               </div>
 
-              {/* Main Countertop Hardware Card */}
-              <div className="overflow-hidden rounded-3xl border border-white/70 bg-white/95 p-4 shadow-2xl backdrop-blur-md sm:p-5">
-                {/* Interactive Hardware Mode Switcher */}
-                <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-                  <span className="text-xs font-extrabold text-slate-800">
-                    All-In-One Counter &amp; Kitchen Suite
-                  </span>
-                  <div className="flex items-center gap-1 rounded-full bg-slate-100 p-1 text-[11px] font-bold">
-                    {(
-                      [
-                        { id: "pos", label: "POS", icon: CreditCard },
-                        { id: "kds", label: "KDS", icon: ChefHat },
-                        { id: "payment", label: "MFS / EDC", icon: Smartphone },
-                        { id: "receipt", label: "Mushak-6.3", icon: Receipt },
-                      ] as const
-                    ).map(({ id, label, icon: Icon }) => (
-                      <button
-                        key={id}
-                        type="button"
-                        onClick={() => setActiveTab(id)}
-                        className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 transition ${
-                          activeTab === id
-                            ? "bg-brand-500 text-white shadow-sm"
-                            : "text-slate-600 hover:text-slate-900"
-                        }`}
-                      >
-                        <Icon className="h-3 w-3" />
-                        {label}
-                      </button>
-                    ))}
-                  </div>
-                </div>
+              {/* Back-Right: KDS Kitchen Display Monitor Cutout */}
+              <div className="absolute right-0 top-10 z-10 h-[58%] w-[56%] drop-shadow-[0_22px_28px_rgba(15,23,42,0.35)]">
+                <Image
+                  src="/images/hero/kds-cutout.png"
+                  alt="RestoraPOS ERP 5-Station Kitchen Display System"
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 55vw, 340px"
+                  className="object-contain object-bottom"
+                />
+              </div>
 
-                {/* Visual Stage */}
-                {activeTab === "pos" && (
-                  <div className="relative h-56 w-full overflow-hidden rounded-2xl border border-slate-100 bg-white sm:h-64">
-                    <Image
-                      src="/images/showcase/cloud-pos-billing.jpg"
-                      alt="RestoraPOS ERP Countertop POS Terminal and Handheld Waiter Device"
-                      fill
-                      priority
-                      sizes="(max-width: 1024px) 100vw, 540px"
-                      className="object-contain p-3"
-                    />
-                  </div>
-                )}
+              {/* Front-Center-Left: Main Countertop POS Terminal + Handheld Cutout */}
+              <div className="absolute bottom-2 left-0 z-20 h-[74%] w-[68%] drop-shadow-[0_26px_34px_rgba(15,23,42,0.42)]">
+                <Image
+                  src="/images/hero/pos-cutout.png"
+                  alt="RestoraPOS ERP Countertop POS Terminal and Handheld Waiter App"
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 70vw, 420px"
+                  className="object-contain object-bottom"
+                />
+              </div>
 
-                {activeTab === "kds" && (
-                  <div className="relative h-56 w-full overflow-hidden rounded-2xl border border-slate-100 bg-white sm:h-64">
-                    <Image
-                      src="/images/showcase/kds-system.jpg"
-                      alt="RestoraPOS ERP 5-Station Kitchen Display System"
-                      fill
-                      sizes="(max-width: 1024px) 100vw, 540px"
-                      className="object-contain p-3"
-                    />
-                  </div>
-                )}
+              {/* Front-Right: Smart Wireless Card/QR EDC Payment Terminal Cutout */}
+              <div className="absolute bottom-1 right-2 z-30 h-[44%] w-[38%] drop-shadow-[0_20px_24px_rgba(15,23,42,0.4)]">
+                <Image
+                  src="/images/hero/edc-cutout.png"
+                  alt="RestoraPOS ERP Smart Card and QR Payment Terminal"
+                  fill
+                  sizes="(max-width: 1024px) 40vw, 230px"
+                  className="object-contain object-bottom"
+                />
+              </div>
 
-                {activeTab === "payment" && (
-                  <div className="relative h-56 w-full overflow-hidden rounded-2xl border border-slate-100 bg-white sm:h-64">
-                    <Image
-                      src="/images/showcase/multiple-payment-system.jpg"
-                      alt="RestoraPOS ERP bKash, Nagad, Rocket, SSLCommerz and EDC Card Payment Terminal"
-                      fill
-                      sizes="(max-width: 1024px) 100vw, 540px"
-                      className="object-contain p-3"
-                    />
-                  </div>
-                )}
-
-                {activeTab === "receipt" && (
-                  <div className="flex h-56 items-center justify-center rounded-2xl border border-slate-100 bg-slate-50 p-4 sm:h-64">
-                    <div className="w-full max-w-xs rounded-xl border border-slate-200 bg-white p-3.5 font-mono text-[11px] text-slate-800 shadow-sm">
-                      <div className="text-center font-bold">
-                        <div>GRAND FEAST FINE DINING</div>
-                        <div className="text-[10px] font-normal text-slate-500">
-                          Banani, Dhaka &bull; BIN: 001928374-0101
-                        </div>
-                        <div className="mt-1 inline-block rounded bg-slate-900 px-2 py-0.5 text-[9px] text-white">
-                          NBR MUSHAK-6.3 TAX INVOICE
-                        </div>
-                      </div>
-                      <div className="my-2 border-y border-dashed border-slate-300 py-1.5">
-                        <div className="flex justify-between">
-                          <span>2× Royal Mutton Kacchi</span>
-                          <span>৳960.00</span>
-                        </div>
-                        <div className="flex justify-between">
-                          <span>1× Naga BBQ Wings</span>
-                          <span>৳390.00</span>
-                        </div>
-                        <div className="flex justify-between text-slate-500">
-                          <span>VAT (5% Mushak)</span>
-                          <span>৳67.50</span>
-                        </div>
-                      </div>
-                      <div className="flex justify-between text-xs font-bold">
-                        <span>NET PAYABLE</span>
-                        <span className="text-brand-700">৳1,417.50</span>
-                      </div>
-                    </div>
-                  </div>
-                )}
-
-                {/* Bottom Device Ecosystem Bar */}
-                <div className="mt-3 grid grid-cols-3 gap-2 text-center">
-                  <div className="rounded-xl bg-slate-50 px-2 py-2">
-                    <div className="text-[10px] font-medium text-slate-500">Terminals</div>
-                    <div className="text-xs font-extrabold text-slate-900">Web + Flutter</div>
-                  </div>
-                  <div className="rounded-xl bg-brand-50 px-2 py-2">
-                    <div className="text-[10px] font-medium text-brand-700">KDS Sync</div>
-                    <div className="text-xs font-extrabold text-brand-700">&lt; 80ms Live</div>
-                  </div>
-                  <div className="rounded-xl bg-slate-50 px-2 py-2">
-                    <div className="text-[10px] font-medium text-slate-500">Payments</div>
-                    <div className="text-xs font-extrabold text-slate-900">bKash / EDC</div>
-                  </div>
-                </div>
+              {/* Subtle Floating Bottom-Left Live Telemetry Pill */}
+              <div className="absolute bottom-4 left-2 z-30 hidden items-center gap-2 rounded-full border border-white/70 bg-slate-950/90 px-3.5 py-1.5 text-[11px] font-bold text-white shadow-xl backdrop-blur-md sm:inline-flex">
+                <span className="h-2 w-2 rounded-full bg-brand-400" />
+                Live Sync: <span className="text-brand-400">&lt; 80ms KDS</span> &bull; Drift Offline OK
               </div>
             </div>
           </div>
