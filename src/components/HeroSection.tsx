@@ -32,14 +32,14 @@ export function HeroSection() {
           fill
           priority
           sizes="56vw"
-          className="object-cover object-center"
+          className="object-cover object-right"
         />
-        {/* Soft Left-Edge White Feather Blending Seamlessly Into the White Left Column */}
+        {/* Subtle Left-Edge White Feather Blending Seamlessly Into the White Left Column */}
         <div
-          className="absolute inset-y-0 left-0 w-28"
+          className="absolute inset-y-0 left-0 w-14"
           style={{
             background:
-              "linear-gradient(90deg, #ffffff 0%, rgba(255,255,255,0.82) 45%, rgba(255,255,255,0) 100%)",
+              "linear-gradient(90deg, #ffffff 0%, rgba(255,255,255,0.65) 45%, rgba(255,255,255,0) 100%)",
           }}
         />
       </div>
@@ -78,18 +78,18 @@ export function HeroSection() {
       </svg>
 
       {/* Hero Foreground Content */}
-      <div className="relative z-20 mx-auto max-w-7xl px-4 pb-16 pt-12 sm:px-6 sm:pb-20 sm:pt-16 lg:px-8 lg:pb-24 lg:pt-20">
-        <div className="grid items-center gap-8 md:grid-cols-12">
+      <div className="relative z-20 mx-auto max-w-7xl px-4 pb-12 pt-10 sm:px-6 sm:pb-14 sm:pt-12 lg:px-8 lg:pb-16 lg:pt-12">
+        <div className="grid items-center gap-6 md:grid-cols-12">
           {/* Left Crisp SEO Copy, Pill CTA & 4 Feature Pillars */}
-          <div className="md:col-span-6 lg:col-span-6">
+          <div className="md:col-span-6 lg:col-span-5">
             {/* Soft Green Pill Tagline */}
-            <div className="inline-flex items-center gap-2 rounded-full bg-brand-100/90 px-4 py-1.5 text-xs font-bold text-brand-800 sm:text-sm">
+            <div className="inline-flex items-center gap-2 rounded-full bg-brand-100/90 px-3.5 py-1 text-xs font-bold text-brand-800">
               <Utensils className="h-3.5 w-3.5 text-brand-600" />
               <span>Smart Restaurant &bull; Better Service &bull; Higher Growth</span>
             </div>
 
             {/* Bold Two-Tone Display Headline */}
-            <h1 className="mt-5 font-display text-4xl font-extrabold uppercase leading-[1.06] tracking-tight sm:text-5xl lg:text-[3.25rem]">
+            <h1 className="mt-4 font-display text-3xl font-extrabold uppercase leading-[1.06] tracking-tight sm:text-4xl lg:text-[2.65rem]">
               <span className="block text-slate-950">RESTAURANT</span>
               <span className="mt-1 block text-brand-500">
                 MANAGEMENT SOFTWARE
@@ -97,27 +97,27 @@ export function HeroSection() {
             </h1>
 
             {/* Crisp Value Proposition */}
-            <p className="mt-4 max-w-lg text-base font-medium leading-relaxed text-slate-700 sm:text-[17px]">
+            <p className="mt-3 max-w-md text-sm font-medium leading-relaxed text-slate-700 sm:text-[15px]">
               Transform your restaurant business with{" "}
               <strong className="font-bold text-slate-900">RestoraPOS ERP</strong> — offline-first POS billing, 5-station KDS, NBR Mushak-6.3 VAT, bKash/Nagad verification, and recipe BOM inventory — all in one place.
             </p>
 
             {/* Iconic Green Pill CTA Button with White Arrow Circle */}
-            <div className="mt-7 flex flex-wrap items-center gap-4">
+            <div className="mt-5 flex flex-wrap items-center gap-4">
               <button
                 type="button"
                 onClick={() => openDemoModal("14-Day Free Demo")}
-                className="group inline-flex items-center gap-3 rounded-full bg-gradient-to-r from-brand-600 to-brand-500 py-2.5 pl-6 pr-2.5 text-base font-bold text-white shadow-glow transition hover:from-brand-700 hover:to-brand-600"
+                className="group inline-flex items-center gap-3 rounded-full bg-gradient-to-r from-brand-600 to-brand-500 py-2 pl-5 pr-2 text-sm font-bold text-white shadow-glow transition hover:from-brand-700 hover:to-brand-600 sm:text-base"
               >
                 <span>Automate Your POS Billing</span>
-                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-brand-600 shadow-sm transition group-hover:translate-x-0.5">
-                  <ArrowRight className="h-4.5 w-4.5 stroke-[2.5]" />
+                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white text-brand-600 shadow-sm transition group-hover:translate-x-0.5">
+                  <ArrowRight className="h-4 w-4 stroke-[2.5]" />
                 </span>
               </button>
             </div>
 
             {/* 4 Circular Green-Tinted Feature Pillars with Hairline Dividers */}
-            <div className="mt-9 grid max-w-lg grid-cols-2 gap-y-5 sm:grid-cols-4 sm:divide-x sm:divide-slate-200">
+            <div className="mt-6 grid max-w-md grid-cols-2 gap-y-4 sm:grid-cols-4 sm:divide-x sm:divide-slate-200">
               {HERO_PILLARS.map(({ icon: Icon, line1, line2 }) => (
                 <div
                   key={line1}
