@@ -1,202 +1,151 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
-import Link from "next/link";
+import React from "react";
 import Image from "next/image";
 import {
   ArrowRight,
-  Check,
-  Play,
-  ShieldCheck,
-  WifiOff,
-  Zap,
+  BarChart3,
+  ConciergeBell,
+  Settings,
+  Users,
+  Utensils,
 } from "lucide-react";
 import { useDemoModal } from "./DemoModalContext";
 
-const TYPEWRITER_PHRASES = [
-  "POS BILLING",
-  "KITCHEN KDS",
-  "NBR MUSHAK VAT",
-  "INVENTORY BOM",
-  "DELIVERY PROFIT",
-];
+const HERO_PILLARS = [
+  { icon: ConciergeBell, line1: "Fast Billing", line2: "& Orders" },
+  { icon: BarChart3, line1: "Real-Time", line2: "Analytics" },
+  { icon: Users, line1: "Better Customer", line2: "Experience" },
+  { icon: Settings, line1: "Easy Inventory", line2: "Management" },
+] as const;
 
 export function HeroSection() {
   const { openDemoModal } = useDemoModal();
-  const [phraseIdx, setPhraseIdx] = useState(0);
-  const [charCount, setCharCount] = useState(TYPEWRITER_PHRASES[0].length);
-  const [isDeleting, setIsDeleting] = useState(false);
-
-  useEffect(() => {
-    const currentPhrase = TYPEWRITER_PHRASES[phraseIdx];
-    let timeout: ReturnType<typeof setTimeout>;
-
-    if (!isDeleting && charCount < currentPhrase.length) {
-      timeout = setTimeout(() => setCharCount((c) => c + 1), 65);
-    } else if (!isDeleting && charCount === currentPhrase.length) {
-      timeout = setTimeout(() => setIsDeleting(true), 1800);
-    } else if (isDeleting && charCount > 0) {
-      timeout = setTimeout(() => setCharCount((c) => c - 1), 35);
-    } else {
-      setIsDeleting(false);
-      setPhraseIdx((i) => (i + 1) % TYPEWRITER_PHRASES.length);
-    }
-
-    return () => clearTimeout(timeout);
-  }, [charCount, isDeleting, phraseIdx]);
-
-  const typedText = TYPEWRITER_PHRASES[phraseIdx].slice(0, charCount);
 
   return (
     <section className="relative overflow-hidden border-b border-slate-200/80 bg-white">
-      {/* Full-Bleed Warm Restaurant Ambiance Backdrop */}
-      <div className="pointer-events-none absolute inset-0">
+      {/* Desktop Full-Bleed Marble Counter + POS Hardware Backdrop */}
+      <div className="pointer-events-none absolute inset-0 hidden lg:block">
         <Image
-          src="/images/hero-restaurant-bg.jpg"
-          alt="Warm modern restaurant dining ambiance"
+          src="/images/hero/restorapos-counter-banner.jpg"
+          alt="RestoraPOS ERP Touchscreen POS Terminal, Mobile App, Barcode Scanner and Thermal Receipt Printer on a Restaurant Counter"
           fill
           priority
           sizes="100vw"
-          className="object-cover object-right opacity-95"
+          className="object-cover object-right"
         />
-        {/* Smooth Left-to-Right White Fade */}
+        {/* Clean Pure-White Mask Covering Left Baked-In Text, Fading Seamlessly Before the Plant & POS */}
         <div
           className="absolute inset-0"
           style={{
             background:
-              "linear-gradient(96deg, #ffffff 0%, #ffffff 40%, rgba(255,255,255,0.93) 53%, rgba(255,255,255,0.28) 73%, rgba(15,23,42,0.18) 100%)",
+              "linear-gradient(90deg, #ffffff 0%, #ffffff 42.5%, rgba(255,255,255,0.96) 45.5%, rgba(255,255,255,0) 50.5%)",
           }}
         />
-        {/* Soft Bottom Counter Horizon Gradient on Right */}
-        <div
-          className="absolute inset-x-0 bottom-0 h-28"
-          style={{
-            background:
-              "linear-gradient(180deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.88) 72%, #ffffff 100%)",
-          }}
-        />
-        {/* Mobile readability scrim */}
-        <div className="absolute inset-0 bg-white/80 lg:hidden" />
       </div>
 
+      {/* Signature Organic Emerald Green Corner Wave Accents (Top-Left & Bottom) */}
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 260 120"
+        className="pointer-events-none absolute left-0 top-0 z-10 h-20 w-44 text-brand-500/85 sm:h-24 sm:w-56"
+        preserveAspectRatio="none"
+      >
+        <path
+          d="M0,0 L240,0 C170,18 90,45 0,105 Z"
+          fill="currentColor"
+          opacity="0.22"
+        />
+        <path d="M0,0 L165,0 C110,16 55,42 0,82 Z" fill="currentColor" />
+      </svg>
+
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 1440 70"
+        className="pointer-events-none absolute bottom-0 left-0 z-10 h-8 w-full text-brand-500 sm:h-11"
+        preserveAspectRatio="none"
+      >
+        <path
+          d="M0,70 L0,25 C120,68 280,75 460,42 C640,8 820,6 1020,46 C1180,75 1330,68 1440,35 L1440,70 Z"
+          fill="currentColor"
+          opacity="0.25"
+        />
+        <path
+          d="M420,70 C560,22 760,22 920,70 Z"
+          fill="#047857"
+          opacity="0.9"
+        />
+      </svg>
+
       {/* Hero Foreground Content */}
-      <div className="relative mx-auto max-w-7xl px-4 pb-10 pt-14 sm:px-6 sm:pt-18 lg:px-8 lg:pb-12 lg:pt-20">
+      <div className="relative z-20 mx-auto max-w-7xl px-4 pb-16 pt-12 sm:px-6 sm:pb-20 sm:pt-16 lg:px-8 lg:pb-24 lg:pt-20">
         <div className="grid items-center gap-10 lg:grid-cols-12">
-          {/* Left Typography & CTAs */}
-          <div className="lg:col-span-6 lg:pb-10">
-            <div className="inline-flex items-center gap-2 rounded-full border border-brand-200 bg-brand-50/95 px-3.5 py-1.5 text-xs font-bold text-brand-700 shadow-sm">
-              <span className="h-2 w-2 rounded-full bg-brand-500" />
-              RestoraPOS ERP &bull; Offline-First Cloud Restaurant Suite
+          {/* Left Crisp SEO Copy, Pill CTA & 4 Feature Pillars */}
+          <div className="lg:col-span-6">
+            {/* Soft Green Pill Tagline */}
+            <div className="inline-flex items-center gap-2 rounded-full bg-brand-100/90 px-4 py-1.5 text-xs font-bold text-brand-800 sm:text-sm">
+              <Utensils className="h-3.5 w-3.5 text-brand-600" />
+              <span>Smart Restaurant &bull; Better Service &bull; Higher Growth</span>
             </div>
 
-            <h1 className="mt-5 font-display text-3xl font-extrabold uppercase leading-[1.12] tracking-tight text-brand-600 sm:text-4xl lg:text-[2.85rem]">
-              Restaurant Management Software
+            {/* Bold Two-Tone Display Headline */}
+            <h1 className="mt-5 font-display text-4xl font-extrabold uppercase leading-[1.06] tracking-tight sm:text-5xl lg:text-[3.25rem]">
+              <span className="block text-slate-950">RESTAURANT</span>
+              <span className="mt-1 block text-brand-500">
+                MANAGEMENT SOFTWARE
+              </span>
             </h1>
 
-            <p className="mt-4 max-w-xl text-base leading-relaxed text-slate-700 sm:text-lg">
-              Transform all your operations with{" "}
-              <strong className="font-bold text-slate-900">RestoraPOS ERP</strong> — offline-first Flutter &amp; Web billing, 5-station KDS, NBR Mushak-6.3 VAT, bKash/Nagad verification, and Foodpanda/Pathao commission tracking.
+            {/* Crisp Value Proposition */}
+            <p className="mt-4 max-w-lg text-base font-medium leading-relaxed text-slate-700 sm:text-[17px]">
+              Transform your restaurant business with{" "}
+              <strong className="font-bold text-slate-900">RestoraPOS ERP</strong> — offline-first POS billing, 5-station KDS, NBR Mushak-6.3 VAT, bKash/Nagad verification, and recipe BOM inventory — all in one place.
             </p>
 
-            {/* Bold Dynamic Highlight Line (Typewriter) */}
-            <div className="mt-5 font-display text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
-              <span className="text-brand-600">AUTOMATE YOUR </span>
-              <span className="text-slate-900">{typedText}</span>
-              <span className="typewriter-cursor" aria-hidden="true" />
-            </div>
-
-            {/* Dual Pill CTAs */}
-            <div className="mt-8 flex flex-wrap items-center gap-3.5">
+            {/* Iconic Green Pill CTA Button with White Arrow Circle */}
+            <div className="mt-7 flex flex-wrap items-center gap-4">
               <button
                 type="button"
                 onClick={() => openDemoModal("14-Day Free Demo")}
-                className="inline-flex items-center gap-2 rounded-full bg-brand-500 px-7 py-3.5 text-sm font-bold text-white shadow-glow transition hover:bg-brand-600"
+                className="group inline-flex items-center gap-3 rounded-full bg-gradient-to-r from-brand-600 to-brand-500 py-2.5 pl-6 pr-2.5 text-base font-bold text-white shadow-glow transition hover:from-brand-700 hover:to-brand-600"
               >
-                Get Free Demo
-                <ArrowRight className="h-4 w-4" />
-              </button>
-
-              <Link
-                href="/features"
-                className="inline-flex items-center gap-2.5 rounded-full border border-slate-200 bg-white/95 px-6 py-3.5 text-sm font-bold text-slate-800 shadow-sm transition hover:border-brand-400 hover:text-brand-700"
-              >
-                <span className="flex h-5 w-5 items-center justify-center rounded-full bg-brand-500 text-white">
-                  <Play className="ml-0.5 h-2.5 w-2.5 fill-current" />
+                <span>Automate Your POS Billing</span>
+                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-brand-600 shadow-sm transition group-hover:translate-x-0.5">
+                  <ArrowRight className="h-4.5 w-4.5 stroke-[2.5]" />
                 </span>
-                Explore Features
-              </Link>
+              </button>
             </div>
 
-            {/* Compact Trust Badges */}
-            <div className="mt-8 flex flex-wrap items-center gap-3 text-xs font-bold text-slate-700">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white/90 px-3 py-1.5 shadow-sm">
-                <WifiOff className="h-3.5 w-3.5 text-brand-500" />
-                100% Offline Ready
-              </span>
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white/90 px-3 py-1.5 shadow-sm">
-                <ShieldCheck className="h-3.5 w-3.5 text-brand-500" />
-                NBR Mushak-6.3 VAT
-              </span>
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white/90 px-3 py-1.5 shadow-sm">
-                <Zap className="h-3.5 w-3.5 text-brand-500" />
-                EN &amp; বাংলা UI
-              </span>
+            {/* 4 Circular Green-Tinted Feature Pillars with Hairline Dividers */}
+            <div className="mt-9 grid max-w-lg grid-cols-2 gap-y-5 sm:grid-cols-4 sm:divide-x sm:divide-slate-200">
+              {HERO_PILLARS.map(({ icon: Icon, line1, line2 }) => (
+                <div
+                  key={line1}
+                  className="flex flex-col items-center px-2 text-center first:pl-0"
+                >
+                  <span className="flex h-11 w-11 items-center justify-center rounded-full bg-brand-100/90 text-brand-600 shadow-sm">
+                    <Icon className="h-5 w-5" />
+                  </span>
+                  <div className="mt-2 text-xs font-bold leading-tight text-slate-800">
+                    <div>{line1}</div>
+                    <div>{line2}</div>
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
 
-          {/* Right Seamless Transparent POS Hardware Composition (No White Box!) */}
-          <div className="relative lg:col-span-6">
-            <div className="relative mx-auto h-[320px] w-full max-w-[600px] sm:h-[390px] lg:h-[430px]">
-              {/* Subtle Floating Glass Badge Top-Right */}
-              <div className="absolute right-0 top-2 z-30 inline-flex items-center gap-2 rounded-full border border-white/70 bg-white/90 px-3.5 py-1.5 text-xs font-bold text-slate-800 shadow-lg backdrop-blur-md">
-                <span className="flex h-5 w-5 items-center justify-center rounded-full bg-brand-500 text-white">
-                  <Check className="h-3 w-3 stroke-[3]" />
-                </span>
-                <span>
-                  bKash &amp; Nagad <strong className="text-brand-600">Verified</strong>
-                </span>
-              </div>
-
-              {/* Back-Right: KDS Kitchen Display Monitor Cutout */}
-              <div className="absolute right-0 top-10 z-10 h-[58%] w-[56%] drop-shadow-[0_22px_28px_rgba(15,23,42,0.35)]">
-                <Image
-                  src="/images/hero/kds-cutout.png"
-                  alt="RestoraPOS ERP 5-Station Kitchen Display System"
-                  fill
-                  priority
-                  sizes="(max-width: 1024px) 55vw, 340px"
-                  className="object-contain object-bottom"
-                />
-              </div>
-
-              {/* Front-Center-Left: Main Countertop POS Terminal + Handheld Cutout */}
-              <div className="absolute bottom-2 left-0 z-20 h-[74%] w-[68%] drop-shadow-[0_26px_34px_rgba(15,23,42,0.42)]">
-                <Image
-                  src="/images/hero/pos-cutout.png"
-                  alt="RestoraPOS ERP Countertop POS Terminal and Handheld Waiter App"
-                  fill
-                  priority
-                  sizes="(max-width: 1024px) 70vw, 420px"
-                  className="object-contain object-bottom"
-                />
-              </div>
-
-              {/* Front-Right: Smart Wireless Card/QR EDC Payment Terminal Cutout */}
-              <div className="absolute bottom-1 right-2 z-30 h-[44%] w-[38%] drop-shadow-[0_20px_24px_rgba(15,23,42,0.4)]">
-                <Image
-                  src="/images/hero/edc-cutout.png"
-                  alt="RestoraPOS ERP Smart Card and QR Payment Terminal"
-                  fill
-                  sizes="(max-width: 1024px) 40vw, 230px"
-                  className="object-contain object-bottom"
-                />
-              </div>
-
-              {/* Subtle Floating Bottom-Left Live Telemetry Pill */}
-              <div className="absolute bottom-4 left-2 z-30 hidden items-center gap-2 rounded-full border border-white/70 bg-slate-950/90 px-3.5 py-1.5 text-[11px] font-bold text-white shadow-xl backdrop-blur-md sm:inline-flex">
-                <span className="h-2 w-2 rounded-full bg-brand-400" />
-                Live Sync: <span className="text-brand-400">&lt; 80ms KDS</span> &bull; Drift Offline OK
-              </div>
+          {/* Mobile / Tablet Hardware Preview Image (Desktop shows full-bleed backdrop) */}
+          <div className="lg:col-span-6 lg:hidden">
+            <div className="relative h-64 w-full overflow-hidden rounded-2xl border border-slate-200 shadow-lg sm:h-80">
+              <Image
+                src="/images/hero/restorapos-counter-banner.jpg"
+                alt="RestoraPOS ERP POS Terminal, Smartphone App, Scanner and Printer"
+                fill
+                priority
+                sizes="100vw"
+                className="object-cover object-right"
+              />
             </div>
           </div>
         </div>
