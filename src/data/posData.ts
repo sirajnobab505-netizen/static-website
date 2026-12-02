@@ -32,6 +32,16 @@ export interface BusinessSolution {
   recommendedModules: string[];
   keyBenefits: { title: string; detail: string }[];
   badge: string;
+  image: string;
+  iconName:
+    | "Utensils"
+    | "Bike"
+    | "Zap"
+    | "Coffee"
+    | "Croissant"
+    | "Building2"
+    | "Flame"
+    | "Store";
 }
 
 export interface PricingTier {
@@ -415,18 +425,18 @@ export const PLATFORM_ARCHITECTURE = [
 ] as const;
 
 export const INTEGRATIONS = [
-  { name: "bKash", category: "MFS & TrxID Verify", badge: "Bangladesh" },
-  { name: "Nagad", category: "MFS & TrxID Verify", badge: "Bangladesh" },
-  { name: "Rocket", category: "MFS & TrxID Verify", badge: "Bangladesh" },
-  { name: "SSLCommerz", category: "Online Payment Gateway", badge: "Cards & MFS" },
-  { name: "Foodpanda", category: "Commission & Payout Tracker", badge: "Delivery" },
-  { name: "Pathao Food", category: "Commission & Payout Tracker", badge: "Delivery" },
-  { name: "HungryNaki", category: "Commission & Payout Tracker", badge: "Delivery" },
-  { name: "NBR Mushak-6.3", category: "VAT & BIN Compliance", badge: "Tax Ready" },
-  { name: "WhatsApp", category: "Orders & Digital Receipts", badge: "Messaging" },
-  { name: "City Bank POS", category: "EDC Card Terminal", badge: "Banking" },
-  { name: "BRAC SkyPOS", category: "Card Settlement", badge: "Banking" },
-  { name: "Thermal 80/58mm", category: "ESC/POS Receipt & KOT", badge: "Hardware" },
+  { name: "bKash", category: "MFS & TrxID Verify", badge: "Bangladesh", logo: "/logos/bkash.png", tint: "bg-pink-50 border-pink-100" },
+  { name: "Nagad", category: "MFS & TrxID Verify", badge: "Bangladesh", logo: "/logos/nagad.png", tint: "bg-orange-50 border-orange-100" },
+  { name: "Rocket", category: "MFS & TrxID Verify", badge: "Bangladesh", logo: "/logos/rocket.svg", tint: "bg-purple-50 border-purple-100" },
+  { name: "SSLCommerz", category: "Online Payment Gateway", badge: "Cards & MFS", logo: "/logos/sslcommerz.png", tint: "bg-blue-50 border-blue-100" },
+  { name: "Foodpanda", category: "Commission & Payout Tracker", badge: "Delivery", logo: "/logos/foodpanda.svg", tint: "bg-rose-50 border-rose-100" },
+  { name: "Pathao Food", category: "Commission & Payout Tracker", badge: "Delivery", logo: "/logos/pathao.png", tint: "bg-red-50 border-red-100" },
+  { name: "HungryNaki", category: "Commission & Payout Tracker", badge: "Delivery", logo: "/logos/hungrynaki.svg", tint: "bg-orange-50 border-orange-100" },
+  { name: "NBR Mushak-6.3", category: "VAT & BIN Compliance", badge: "Tax Ready", logo: "/logos/nbr.svg", tint: "bg-emerald-50 border-emerald-100" },
+  { name: "WhatsApp", category: "Orders & Digital Receipts", badge: "Messaging", logo: "/logos/whatsapp.svg", tint: "bg-green-50 border-green-100" },
+  { name: "City Bank POS", category: "EDC Card Terminal", badge: "Banking", logo: "/logos/citybank.png", tint: "bg-red-50 border-red-100" },
+  { name: "BRAC SkyPOS", category: "Card Settlement", badge: "Banking", logo: "/logos/bracbank.png", tint: "bg-sky-50 border-sky-100" },
+  { name: "Thermal 80/58mm", category: "ESC/POS Receipt & KOT", badge: "Hardware", logo: "/logos/thermal.svg", tint: "bg-slate-100 border-slate-200" },
 ] as const;
 
 export const BUSINESS_SOLUTIONS: BusinessSolution[] = [
@@ -434,6 +444,8 @@ export const BUSINESS_SOLUTIONS: BusinessSolution[] = [
     slug: "fine-dining",
     name: "Fine Dining Restaurant",
     badge: "Table Service",
+    image: "/images/solutions/fine-dining.jpg",
+    iconName: "Utensils",
     shortDesc: "Visual floor maps, multi-course KOT routing, split bills, table merge & VIP loyalty CRM.",
     heroSubtitle: "Deliver effortless hospitality with interactive floor zones, station-routed KDS, and Mushak-6.3 billing.",
     challenges: [
@@ -452,6 +464,8 @@ export const BUSINESS_SOLUTIONS: BusinessSolution[] = [
     slug: "cloud-kitchen",
     name: "Cloud & Ghost Kitchen",
     badge: "High-Volume Delivery",
+    image: "/images/solutions/cloud-kitchen.jpg",
+    iconName: "Bike",
     shortDesc: "Track Foodpanda, Pathao Food & HungryNaki commissions alongside direct online ordering.",
     heroSubtitle: "Maximize delivery profit margins with centralized KDS, aggregator commission tracking, and recipe BOM.",
     challenges: [
@@ -470,6 +484,8 @@ export const BUSINESS_SOLUTIONS: BusinessSolution[] = [
     slug: "quick-service-restaurant",
     name: "Quick Service (QSR)",
     badge: "Fast Counter",
+    image: "/images/solutions/quick-service-restaurant.jpg",
+    iconName: "Zap",
     shortDesc: "Sub-3-second counter billing, Customer Display System (CDS), and offline-first speed.",
     heroSubtitle: "Clear queues faster with 1-tap combo modifiers, CDS customer screens, and instant bKash/Nagad verification.",
     challenges: [
@@ -488,6 +504,8 @@ export const BUSINESS_SOLUTIONS: BusinessSolution[] = [
     slug: "cafe-coffee-shop",
     name: "Cafe & Coffee Shop",
     badge: "Modifiers & Loyalty",
+    image: "/images/solutions/cafe-coffee-shop.jpg",
+    iconName: "Coffee",
     shortDesc: "Custom drink modifiers, QR table ordering, Wi-Fi QR receipts & repeat customer rewards.",
     heroSubtitle: "Serve customized beverages faster with taste/modifier presets, QR table ordering, and VIP loyalty points.",
     challenges: [
@@ -506,6 +524,8 @@ export const BUSINESS_SOLUTIONS: BusinessSolution[] = [
     slug: "bakery-confectionery",
     name: "Bakery & Confectionery",
     badge: "Batch Production",
+    image: "/images/solutions/bakery-confectionery.jpg",
+    iconName: "Croissant",
     shortDesc: "Recipe Costing batch production, raw material stock alerts, wastage logs & fast counter POS.",
     heroSubtitle: "Manage daily baking batches, shelf-life waste tracking, and multi-outlet counter sales effortlessly.",
     challenges: [
@@ -524,6 +544,8 @@ export const BUSINESS_SOLUTIONS: BusinessSolution[] = [
     slug: "franchise-multi-branch",
     name: "Franchise & Multi-Branch",
     badge: "Enterprise ERP",
+    image: "/images/solutions/franchise-multi-branch.jpg",
+    iconName: "Building2",
     shortDesc: "Multi-tenant Super Admin, centralized menu pricing, RBAC permissions & consolidated P&L.",
     heroSubtitle: "Monitor every outlet in real time with multi-tenant isolation, centralized menus, and branch-level analytics.",
     challenges: [
@@ -542,6 +564,8 @@ export const BUSINESS_SOLUTIONS: BusinessSolution[] = [
     slug: "biryani-kacchi-house",
     name: "Biryani & Kacchi House",
     badge: "High-Throughput",
+    image: "/images/solutions/biryani-kacchi-house.jpg",
+    iconName: "Flame",
     shortDesc: "Built for Dhaka's busiest dining rooms: bulk portion tracking, Bangla notes & Due Register.",
     heroSubtitle: "Handle massive weekend rushes with fast takeaway tokens, Bangla kitchen notes, and Mushak-6.3 VAT.",
     challenges: [
@@ -560,6 +584,8 @@ export const BUSINESS_SOLUTIONS: BusinessSolution[] = [
     slug: "food-court-canteen",
     name: "Food Court & Canteen",
     badge: "Multi-Counter",
+    image: "/images/solutions/food-court-canteen.jpg",
+    iconName: "Store",
     shortDesc: "High-speed token printing, multi-station routing, cashless MFS & corporate credit tabs.",
     heroSubtitle: "Streamline high-volume food courts and corporate canteens with instant token queues and shift Z-Reports.",
     challenges: [
@@ -581,10 +607,10 @@ export const PRICING_TIERS: PricingTier[] = [
     id: "starter",
     name: "Starter",
     subtitle: "For cafes, food trucks & single-counter outlets getting started.",
-    priceMonthlyBDT: 2499,
-    priceAnnualBDT: 1999,
+    priceMonthlyBDT: 1000,
+    priceAnnualBDT: 900,
     priceMonthlyUSD: 39,
-    priceAnnualUSD: 31,
+    priceAnnualUSD: 35,
     ctaLabel: "Start 14-Day Free Trial",
     highlights: [
       "1 Outlet & 2 POS Terminals (Web, Windows, Android)",
@@ -603,10 +629,10 @@ export const PRICING_TIERS: PricingTier[] = [
     subtitle: "Complete automation for growing restaurants & cloud kitchens.",
     badge: "Most Popular",
     highlighted: true,
-    priceMonthlyBDT: 4499,
-    priceAnnualBDT: 3599,
+    priceMonthlyBDT: 2500,
+    priceAnnualBDT: 2250,
     priceMonthlyUSD: 69,
-    priceAnnualUSD: 55,
+    priceAnnualUSD: 62,
     ctaLabel: "Start 14-Day Free Trial",
     highlights: [
       "Everything in Starter, plus:",
@@ -623,10 +649,10 @@ export const PRICING_TIERS: PricingTier[] = [
     id: "enterprise",
     name: "Enterprise",
     subtitle: "Full ERP power for multi-branch restaurants & dining groups.",
-    priceMonthlyBDT: 7999,
-    priceAnnualBDT: 6399,
+    priceMonthlyBDT: 5000,
+    priceAnnualBDT: 4500,
     priceMonthlyUSD: 119,
-    priceAnnualUSD: 95,
+    priceAnnualUSD: 107,
     ctaLabel: "Book Enterprise Demo",
     highlights: [
       "Everything in Pro, plus:",

@@ -2,11 +2,30 @@ import Link from "next/link";
 import {
   ArrowRight,
   BarChart3,
+  Bike,
+  Building2,
+  Coffee,
+  Croissant,
+  Flame,
   Languages,
   ShieldCheck,
+  Store,
+  Utensils,
   WifiOff,
+  Zap,
 } from "lucide-react";
 import { BUSINESS_SOLUTIONS, FAQS, INTEGRATIONS } from "@/data/posData";
+
+const SOLUTION_ICONS = {
+  Utensils,
+  Bike,
+  Zap,
+  Coffee,
+  Croissant,
+  Building2,
+  Flame,
+  Store,
+} as const;
 import { HeroSection } from "@/components/HeroSection";
 import { VisualProductShowcase } from "@/components/VisualProductShowcase";
 import { ModuleVisualShowcase } from "@/components/ModuleVisualShowcase";
@@ -111,12 +130,24 @@ export default function HomePage() {
             {INTEGRATIONS.map((intg) => (
               <div
                 key={intg.name}
-                className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm transition hover:border-brand-300 hover:shadow-soft"
+                className="group rounded-2xl border border-slate-200/90 bg-white p-4 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-brand-300 hover:shadow-soft"
               >
-                <span className="inline-block rounded-md bg-brand-50 px-2 py-0.5 text-[11px] font-bold text-brand-700">
-                  {intg.badge}
-                </span>
-                <div className="mt-2 text-base font-extrabold text-slate-900">
+                <div className="flex items-start justify-between gap-2">
+                  <div
+                    className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border p-2 transition-transform duration-200 group-hover:scale-105 ${intg.tint}`}
+                  >
+                    <img
+                      src={intg.logo}
+                      alt={`${intg.name} logo`}
+                      className="h-full w-full object-contain"
+                      loading="lazy"
+                    />
+                  </div>
+                  <span className="inline-block rounded-full bg-brand-50 px-2.5 py-0.5 text-[11px] font-semibold text-brand-700">
+                    {intg.badge}
+                  </span>
+                </div>
+                <div className="mt-3.5 text-base font-extrabold text-slate-900">
                   {intg.name}
                 </div>
                 <div className="mt-0.5 text-xs text-slate-500">{intg.category}</div>
@@ -134,30 +165,53 @@ export default function HomePage() {
             title="Made for every kind of restaurant"
             subtitle="From a small cafe to a multi-branch chain — pick your type to see how RestoraPOS fits."
           />
-          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {BUSINESS_SOLUTIONS.map((sol) => (
-              <Link
-                key={sol.slug}
-                href={`/solutions/${sol.slug}`}
-                className="group flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:border-brand-400 hover:shadow-soft"
-              >
-                <div>
-                  <span className="inline-block rounded-full bg-brand-50 px-2.5 py-0.5 text-[11px] font-bold text-brand-700">
-                    {sol.badge}
-                  </span>
-                  <h3 className="mt-3 text-lg font-extrabold text-slate-900 group-hover:text-brand-600">
-                    {sol.name}
-                  </h3>
-                  <p className="mt-1.5 text-sm leading-relaxed text-slate-600">
-                    {sol.shortDesc}
-                  </p>
-                </div>
-                <div className="mt-4 inline-flex items-center gap-1 text-sm font-bold text-brand-600">
-                  Learn more
-                  <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
-                </div>
-              </Link>
-            ))}
+          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {BUSINESS_SOLUTIONS.map((sol) => {
+              const Icon = SOLUTION_ICONS[sol.iconName];
+              return (
+                <Link
+                  key={sol.slug}
+                  href={`/solutions/${sol.slug}`}
+                  className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-brand-400 hover:shadow-soft"
+                >
+                  {/* Visual Photo Header + Hybrid Badge & Icon Overlay */}
+                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-slate-100">
+                    <img
+                      src={sol.image}
+                      alt={sol.name}
+                      className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                      loading="lazy"
+                    />
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/45 via-slate-950/10 to-transparent"
+                    />
+                    <span className="absolute left-3 top-3 inline-flex items-center rounded-full bg-white/95 px-2.5 py-1 text-[11px] font-bold text-slate-800 shadow-sm backdrop-blur-md">
+                      {sol.badge}
+                    </span>
+                    <span className="absolute bottom-3 right-3 inline-flex h-9 w-9 items-center justify-center rounded-xl bg-white/95 text-brand-600 shadow-md backdrop-blur-md transition-transform duration-200 group-hover:scale-110">
+                      <Icon className="h-4.5 w-4.5" />
+                    </span>
+                  </div>
+
+                  {/* Card Content */}
+                  <div className="flex flex-1 flex-col justify-between p-5">
+                    <div>
+                      <h3 className="text-base font-extrabold tracking-tight text-slate-900 transition-colors group-hover:text-brand-600">
+                        {sol.name}
+                      </h3>
+                      <p className="mt-1.5 text-[13px] leading-relaxed text-slate-600">
+                        {sol.shortDesc}
+                      </p>
+                    </div>
+                    <div className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-brand-600">
+                      Learn more
+                      <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" />
+                    </div>
+                  </div>
+                </Link>
+              );
+            })}
           </div>
         </div>
       </section>

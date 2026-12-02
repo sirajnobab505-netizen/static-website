@@ -39,7 +39,7 @@ export default function PricingPage() {
               Simple, Predictable Pricing for Every Restaurant
             </h1>
             <p className="mt-3 text-base text-slate-600 sm:text-lg">
-              Switch effortlessly between BDT (৳) and USD ($), save 20% with annual billing, and start every plan with a 14-day full-feature trial.
+              Switch effortlessly between BDT (৳) and USD ($), save 10% with annual billing, and start every plan with a 14-day full-feature trial.
             </p>
           </div>
 
